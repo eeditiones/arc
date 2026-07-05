@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ead xmlns="urn:isbn:1-931666-22-9" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <eadheader>
+    <eadid countrycode="CH" mainagencycode="CH-A">CH-A-1234</eadid>
+    <filedesc>
+      <titlestmt>
+        <titleproper>Nachlass X — Findmittel</titleproper>
+      </titlestmt>
+    </filedesc>
+  </eadheader>
+  <archdesc level="fonds">
+    <did>
+      <unitid>CH-A 1234</unitid>
+      <unittitle>Nachlass X</unittitle>
+      <unitdate normal="1850/1899">1850–1899</unitdate>
+      <repository><corpname>Archiv A</corpname></repository>
+    </did>
+    <scopecontent><p>Nachlass des Schriftstellers X.</p></scopecontent>
+    <dsc>
+      <c01 level="series">
+        <did>
+          <unitid>Korr</unitid>
+          <unittitle>Korrespondenz</unittitle>
+        </did>
+        <scopecontent><p>Ein- und ausgehende Korrespondenz des X, 1897.</p></scopecontent>
+        <c02 level="file">
+          <did>
+            <unitid>CH-A 1234, Korr. 5</unitid>
+            <unittitle>Brief X an Y, 4. März 1897</unittitle>
+            <unitdate normal="1897-03-04">4. März 1897</unitdate>
+          </did>
+          <daogrp>
+            <dao xlink:href="https://archiv-a.example/iiif/1897-03-04/manifest" xlink:title="Digitalisat"/>
+            <dao xlink:href="https://archiv-a.example/files/1897-03-04-transkription.pdf" xlink:title="Transkription (PDF)"/>
+          </daogrp>
+        </c02>
+        <c02 level="file">
+          <did>
+            <unitid>CH-A 1234, Korr. 6</unitid>
+            <unittitle>Brief X an Y, 2. April 1897</unittitle>
+            <unitdate normal="1897-04-02">2. April 1897</unitdate>
+          </did>
+          <dao xlink:href="https://archiv-a.example/iiif/1897-04-02/manifest"/>
+        </c02>
+        <c02 level="file">
+          <did>
+            <unitid>CH-A 1234, Korr. 7</unitid>
+            <unittitle>Brief X an Y, 10. Mai 1897</unittitle>
+            <unitdate normal="1897-05-10">10. Mai 1897</unitdate>
+          </did>
+        </c02>
+      </c01>
+      <c01 level="series">
+        <did>
+          <unitid>Fotos</unitid>
+          <unittitle>Fotografien</unittitle>
+        </did>
+        <c02 level="item">
+          <did>
+            <unitid>CH-A 1234, Foto 1</unitid>
+            <unittitle>Porträt X</unittitle>
+          </did>
+          <dao xlink:href="https://archiv-a.example/iiif/foto-1/manifest"/>
+        </c02>
+      </c01>
+    </dsc>
+  </archdesc>
+</ead>

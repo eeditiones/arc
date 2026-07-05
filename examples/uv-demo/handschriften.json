@@ -1,0 +1,331 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://ex.org/corpus/uv-demo/iiif/collection",
+  "type": "Collection",
+  "label": {
+    "de": [
+      "Korrespondenz X–Y — UV-Demo mit echten IIIF-Manifesten"
+    ]
+  },
+  "summary": {
+    "de": [
+      "Wie das Hauptdemokorpus, aber die Bild-Instantiations zeigen auf echte Schweizer Handschriften-Manifeste (e-codices), damit der Universal Viewer echte Bilder rendert. Die Handschriften sind geliehene Platzhalter; die Labels/Struktur sind unsere."
+    ]
+  },
+  "rights": "https://creativecommons.org/licenses/by/4.0/",
+  "requiredStatement": {
+    "label": {
+      "de": [
+        "Zusammenstellung"
+      ]
+    },
+    "value": {
+      "de": [
+        "Zusammengestellt von https://orcid.org/0000-0002-0000-0000 am 2026-07-04"
+      ]
+    }
+  },
+  "seeAlso": [
+    {
+      "id": "http://127.0.0.1:8000/examples/uv-demo/corpus.json",
+      "type": "Dataset",
+      "format": "application/ld+json",
+      "profile": "https://arc.example/profile/v0.1",
+      "label": {
+        "de": [
+          "ARC-Korpus – Kontext, Relationen und weitere Records"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "https://www.e-codices.unifr.ch/metadata/iiif/bbb-0264/manifest.json",
+      "type": "Manifest",
+      "label": {
+        "de": [
+          "Brief Y an X, 20. Februar 1897"
+        ]
+      },
+      "metadata": [
+        {
+          "label": {
+            "de": [
+              "Ebene"
+            ]
+          },
+          "value": {
+            "none": [
+              "item"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Referenzcode"
+            ]
+          },
+          "value": {
+            "none": [
+              "CH-B 42, Bestand Y, Korr. 12"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Bestand"
+            ]
+          },
+          "value": {
+            "none": [
+              "Bestand Y"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Archiv"
+            ]
+          },
+          "value": {
+            "none": [
+              "Archiv B"
+            ]
+          }
+        }
+      ],
+      "seeAlso": [
+        {
+          "id": "http://127.0.0.1:8000/examples/uv-demo/corpus.json",
+          "type": "Dataset",
+          "format": "application/ld+json",
+          "profile": "https://arc.example/profile/v0.1",
+          "label": {
+            "de": [
+              "ARC-Korpus – Kontext, Relationen und weitere Records"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "https://www.e-codices.unifr.ch/metadata/iiif/csg-0857/manifest.json",
+      "type": "Manifest",
+      "label": {
+        "de": [
+          "Brief Y an X, 18. März 1897"
+        ]
+      },
+      "metadata": [
+        {
+          "label": {
+            "de": [
+              "Ebene"
+            ]
+          },
+          "value": {
+            "none": [
+              "item"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Referenzcode"
+            ]
+          },
+          "value": {
+            "none": [
+              "CH-B 42, Bestand Y, Korr. 13"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Bestand"
+            ]
+          },
+          "value": {
+            "none": [
+              "Bestand Y"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Archiv"
+            ]
+          },
+          "value": {
+            "none": [
+              "Archiv B"
+            ]
+          }
+        }
+      ],
+      "seeAlso": [
+        {
+          "id": "http://127.0.0.1:8000/examples/uv-demo/corpus.json",
+          "type": "Dataset",
+          "format": "application/ld+json",
+          "profile": "https://arc.example/profile/v0.1",
+          "label": {
+            "de": [
+              "ARC-Korpus – Kontext, Relationen und weitere Records"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "https://www.e-codices.unifr.ch/metadata/iiif/zbz-c0043/manifest.json",
+      "type": "Manifest",
+      "label": {
+        "de": [
+          "Brief X an Y, 4. März 1897"
+        ]
+      },
+      "metadata": [
+        {
+          "label": {
+            "de": [
+              "Ebene"
+            ]
+          },
+          "value": {
+            "none": [
+              "item"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Referenzcode"
+            ]
+          },
+          "value": {
+            "none": [
+              "CH-A 1234, Nachlass X, Korr. 5"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Bestand"
+            ]
+          },
+          "value": {
+            "none": [
+              "Nachlass X › Korrespondenz"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Archiv"
+            ]
+          },
+          "value": {
+            "none": [
+              "Archiv A"
+            ]
+          }
+        }
+      ],
+      "seeAlso": [
+        {
+          "id": "http://127.0.0.1:8000/examples/uv-demo/corpus.json",
+          "type": "Dataset",
+          "format": "application/ld+json",
+          "profile": "https://arc.example/profile/v0.1",
+          "label": {
+            "de": [
+              "ARC-Korpus – Kontext, Relationen und weitere Records"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "https://www.e-codices.unifr.ch/metadata/iiif/csg-0390/manifest.json",
+      "type": "Manifest",
+      "label": {
+        "de": [
+          "Brief X an Y, 2. April 1897"
+        ]
+      },
+      "metadata": [
+        {
+          "label": {
+            "de": [
+              "Ebene"
+            ]
+          },
+          "value": {
+            "none": [
+              "item"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Referenzcode"
+            ]
+          },
+          "value": {
+            "none": [
+              "CH-A 1234, Nachlass X, Korr. 6"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Bestand"
+            ]
+          },
+          "value": {
+            "none": [
+              "Nachlass X › Korrespondenz"
+            ]
+          }
+        },
+        {
+          "label": {
+            "de": [
+              "Archiv"
+            ]
+          },
+          "value": {
+            "none": [
+              "Archiv A"
+            ]
+          }
+        }
+      ],
+      "seeAlso": [
+        {
+          "id": "http://127.0.0.1:8000/examples/uv-demo/corpus.json",
+          "type": "Dataset",
+          "format": "application/ld+json",
+          "profile": "https://arc.example/profile/v0.1",
+          "label": {
+            "de": [
+              "ARC-Korpus – Kontext, Relationen und weitere Records"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

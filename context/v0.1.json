@@ -1,0 +1,42 @@
+{
+  "@context": {
+    "arc": "https://arc.example/ns/v0.1#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "cito": "http://purl.org/spar/cito/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "wd": "http://www.wikidata.org/entity/",
+
+    "id": "@id",
+    "type": "@type",
+
+    "Corpus": "arc:Corpus",
+    "Record": "arc:Record",
+    "Instantiation": "arc:Instantiation",
+    "Relation": "arc:Relation",
+
+    "label": { "@id": "dcterms:title", "@container": "@language" },
+    "summary": { "@id": "dcterms:description", "@container": "@language" },
+    "rights": { "@id": "dcterms:rights", "@type": "@id" },
+    "creator": "dcterms:creator",
+    "seeAlso": { "@id": "rdfs:seeAlso", "@type": "@id" },
+    "homepage": { "@id": "foaf:homepage", "@type": "@id" },
+    "partOf": { "@id": "dcterms:isPartOf" },
+
+    "arc:level": { "@id": "arc:level" },
+    "arc:date": { "@id": "dcterms:date" },
+    "arc:sourceReference": { "@id": "arc:sourceReference" },
+    "arc:holder": { "@id": "arc:holder" },
+    "arc:agents": { "@id": "arc:agent" },
+    "arc:role": { "@id": "arc:role" },
+    "arc:instantiations": { "@id": "arc:hasInstantiation" },
+    "arc:instantiationType": { "@id": "arc:instantiationType" },
+    "arc:original": { "@id": "arc:original", "@type": "@id" },
+    "arc:content": { "@id": "arc:content", "@type": "@id" },
+    "arc:iiif": { "@id": "arc:iiif", "@type": "@id" },
+    "arc:carrier": { "@id": "arc:carrier" },
+    "arc:from": { "@id": "arc:from", "@type": "@id" },
+    "arc:to": { "@id": "arc:to", "@type": "@id" },
+    "arc:relationType": { "@id": "arc:relationType" },
+    "arc:conformsTo": { "@id": "dcterms:conformsTo", "@type": "@id" }
+  }
+}

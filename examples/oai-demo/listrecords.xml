@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"
+         xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <responseDate>2026-07-05T00:00:00Z</responseDate>
+  <request verb="ListRecords" metadataPrefix="oai_dc">https://archiv-a.example/oai</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:archiv-a.example:1897-03-04</identifier>
+        <datestamp>2026-01-01</datestamp>
+        <setSpec>korrespondenz</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc>
+          <dc:title>Brief X an Y, 4. März 1897</dc:title>
+          <dc:creator>X</dc:creator>
+          <dc:date>1897-03-04</dc:date>
+          <dc:description>Eigenhändiger Brief, 1 Blatt.</dc:description>
+          <dc:identifier>CH-A 1234, Korr. 5</dc:identifier>
+          <dc:identifier>https://archiv-a.example/iiif/1897-03-04/manifest</dc:identifier>
+          <dc:relation>https://archiv-a.example/katalog/1897-03-04</dc:relation>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:archiv-a.example:foto-1</identifier>
+        <datestamp>2026-01-01</datestamp>
+        <setSpec>fotografien</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc>
+          <dc:title>Porträt X</dc:title>
+          <dc:creator>Atelier Z</dc:creator>
+          <dc:date>1895</dc:date>
+          <dc:identifier>CH-A 1234, Foto 1</dc:identifier>
+          <dc:identifier>https://archiv-a.example/access/foto-1.jpg</dc:identifier>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:archiv-a.example:1897-05-10</identifier>
+        <datestamp>2026-01-01</datestamp>
+        <setSpec>korrespondenz</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc>
+          <dc:title>Brief X an Y, 10. Mai 1897</dc:title>
+          <dc:date>1897-05-10</dc:date>
+          <dc:description>Erschlossen, nicht digitalisiert.</dc:description>
+          <dc:identifier>CH-A 1234, Korr. 7</dc:identifier>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <record>
+      <header status="deleted">
+        <identifier>oai:archiv-a.example:geloescht</identifier>
+        <datestamp>2026-02-01</datestamp>
+      </header>
+    </record>
+  </ListRecords>
+</OAI-PMH>

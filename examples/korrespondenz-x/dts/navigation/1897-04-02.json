@@ -1,0 +1,82 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "dtsVersion": "1.0",
+  "@type": "Navigation",
+  "@id": "/api/dts/navigation?resource=https://archiv-a.example/item/1897-04-02&down=1",
+  "resource": {
+    "@id": "https://archiv-a.example/item/1897-04-02",
+    "@type": "Resource",
+    "title": "Brief X an Y, 2. April 1897",
+    "totalParents": 1,
+    "totalChildren": 3,
+    "collection": "/api/dts/collection?id=https://archiv-a.example/item/1897-04-02{&page,nav}",
+    "document": "/api/dts/document?resource=https://archiv-a.example/item/1897-04-02{&ref,start,end,tree,mediaType}",
+    "navigation": "/api/dts/navigation?resource=https://archiv-a.example/item/1897-04-02{&ref,down,start,end,tree,page}",
+    "mediaTypes": [
+      "text/plain"
+    ],
+    "dublinCore": {
+      "title": [
+        {
+          "lang": "de",
+          "value": "Brief X an Y, 2. April 1897"
+        }
+      ]
+    },
+    "citationTrees": [
+      {
+        "@type": "CitationTree",
+        "citeStructure": [
+          {
+            "@type": "CiteStructure",
+            "citeType": "paragraph"
+          }
+        ]
+      }
+    ]
+  },
+  "member": [
+    {
+      "identifier": "1",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Mein guter Freund,"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "2",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Ihr Vorschlag wegen der Skizzen leuchtet mir ein. Ich habe s"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "3",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Bis dahin verbleibe ich mit vielen Grüssen, Ihr X."
+          }
+        ]
+      }
+    }
+  ]
+}

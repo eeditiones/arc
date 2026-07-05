@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mets xmlns="http://www.loc.gov/METS/"
+      xmlns:mods="http://www.loc.gov/mods/v3"
+      xmlns:dc="http://purl.org/dc/elements/1.1/"
+      xmlns:xlink="http://www.w3.org/1999/xlink">
+  <metsHdr CREATEDATE="2026-07-05"/>
+
+  <dmdSec ID="DMD1">
+    <mdWrap MDTYPE="MODS">
+      <xmlData>
+        <mods:mods>
+          <mods:titleInfo><mods:title>Fotoalbum X</mods:title></mods:titleInfo>
+          <mods:name type="personal"><mods:namePart>X</mods:namePart></mods:name>
+          <mods:originInfo><mods:dateIssued>1895</mods:dateIssued></mods:originInfo>
+          <mods:identifier type="local">CH-A 1234, Album 1</mods:identifier>
+        </mods:mods>
+      </xmlData>
+    </mdWrap>
+  </dmdSec>
+
+  <dmdSec ID="DMD2">
+    <mdWrap MDTYPE="DC">
+      <xmlData>
+        <dc:title>Porträt Y</dc:title>
+        <dc:creator>Atelier Z</dc:creator>
+        <dc:date>1895</dc:date>
+        <dc:identifier>CH-A 1234, Album 1, Bl. 1</dc:identifier>
+      </xmlData>
+    </mdWrap>
+  </dmdSec>
+
+  <fileSec>
+    <fileGrp USE="IIIF">
+      <file ID="IIIF_ALBUM" MIMETYPE="application/ld+json">
+        <FLocat LOCTYPE="URL" xlink:href="https://archiv-a.example/iiif/album-1/manifest"/>
+      </file>
+    </fileGrp>
+    <fileGrp USE="MASTER">
+      <file ID="MASTER_1" MIMETYPE="image/tiff">
+        <FLocat LOCTYPE="URL" xlink:href="https://archiv-a.example/master/album-1/bl1.tif"/>
+      </file>
+      <file ID="MASTER_2" MIMETYPE="image/tiff">
+        <FLocat LOCTYPE="URL" xlink:href="https://archiv-a.example/master/album-1/bl2.tif"/>
+      </file>
+    </fileGrp>
+    <fileGrp USE="ACCESS">
+      <file ID="ACCESS_1" MIMETYPE="image/jpeg">
+        <FLocat LOCTYPE="URL" xlink:href="https://archiv-a.example/access/album-1/bl1.jpg"/>
+      </file>
+    </fileGrp>
+    <fileGrp USE="THUMBS">
+      <file ID="THUMB_1" MIMETYPE="image/jpeg">
+        <FLocat LOCTYPE="URL" xlink:href="https://archiv-a.example/thumbs/album-1/bl1.jpg"/>
+      </file>
+    </fileGrp>
+  </fileSec>
+
+  <structMap TYPE="LOGICAL">
+    <div TYPE="album" DMDID="DMD1" LABEL="Fotoalbum X">
+      <fptr FILEID="IIIF_ALBUM"/>
+      <div TYPE="photograph" DMDID="DMD2" LABEL="Porträt Y">
+        <fptr FILEID="MASTER_1"/>
+        <fptr FILEID="ACCESS_1"/>
+        <fptr FILEID="THUMB_1"/>
+      </div>
+      <div TYPE="page" LABEL="Blatt 2">
+        <fptr FILEID="MASTER_2"/>
+      </div>
+    </div>
+  </structMap>
+</mets>

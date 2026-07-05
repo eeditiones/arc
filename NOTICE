@@ -1,0 +1,20 @@
+ARC — Archival Research Corpus
+Copyright 2026 The ARC authors and contributors
+
+Reference code (arc/, tests/, notebooks/, viewer/*.html) is licensed under the
+Apache License, Version 2.0 — see LICENSE.
+
+Documentation and specification (docs/, schema/, context/, README.md,
+CONTRIBUTING.md) are licensed under CC BY 4.0 — see LICENSE-docs.md.
+
+------------------------------------------------------------------------
+Third-party components (vendored, unmodified)
+------------------------------------------------------------------------
+
+Universal Viewer 4.4.2 — viewer/uv/
+  Copyright the Universal Viewer contributors. Licensed under the MIT License.
+  https://github.com/UniversalViewer/universalviewer
+
+Mirador 4.1.0 — viewer/mirador/mirador.min.js
+  Copyright the Mirador contributors. Licensed under the Apache License 2.0.
+  https://github.com/ProjectMirador/mirador

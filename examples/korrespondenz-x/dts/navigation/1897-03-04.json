@@ -1,0 +1,82 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "dtsVersion": "1.0",
+  "@type": "Navigation",
+  "@id": "/api/dts/navigation?resource=https://archiv-a.example/item/1897-03-04&down=1",
+  "resource": {
+    "@id": "https://archiv-a.example/item/1897-03-04",
+    "@type": "Resource",
+    "title": "Brief X an Y, 4. März 1897",
+    "totalParents": 1,
+    "totalChildren": 3,
+    "collection": "/api/dts/collection?id=https://archiv-a.example/item/1897-03-04{&page,nav}",
+    "document": "/api/dts/document?resource=https://archiv-a.example/item/1897-03-04{&ref,start,end,tree,mediaType}",
+    "navigation": "/api/dts/navigation?resource=https://archiv-a.example/item/1897-03-04{&ref,down,start,end,tree,page}",
+    "mediaTypes": [
+      "text/plain"
+    ],
+    "dublinCore": {
+      "title": [
+        {
+          "lang": "de",
+          "value": "Brief X an Y, 4. März 1897"
+        }
+      ]
+    },
+    "citationTrees": [
+      {
+        "@type": "CitationTree",
+        "citeStructure": [
+          {
+            "@type": "CiteStructure",
+            "citeType": "paragraph"
+          }
+        ]
+      }
+    ]
+  },
+  "member": [
+    {
+      "identifier": "1",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Verehrter Y,"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "2",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Ihren Brief vom zwanzigsten Februar erhielt ich am vierten d"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "3",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "In herzlicher Verbundenheit, X."
+          }
+        ]
+      }
+    }
+  ]
+}

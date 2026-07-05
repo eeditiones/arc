@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARC × Universal Viewer — Korrespondenz X–Y</title>
+  <script src="umd/UV.js"></script>
+  <link rel="stylesheet" href="uv.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #111; }
+    #bar { font: 13px system-ui, sans-serif; color: #eee; background: #222;
+           padding: 6px 12px; }
+    #bar b { color: #fff; }
+    #uv { width: 100%; height: calc(100vh - 30px); }
+    #err { color: #f7a; padding: 8px 12px; font: 13px monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="bar">ARC demo corpus <b>Korrespondenz X–Y</b> — 4 letters, 2 holdings · Images: e-codices (Swiss manuscripts)</div>
+  <div class="uv" id="uv"></div>
+  <div id="err"></div>
+  <script>
+    (function () {
+      // Collection from the same origin (port-independent).
+      var manifestUrl = location.origin + "/examples/uv-demo/handschriften.json";
+      try {
+        var urlAdapter = new UV.IIIFURLAdapter();
+        var data = urlAdapter.getInitialData({
+          iiifManifestId: manifestUrl,
+          debug: false
+        });
+        var uv = UV.init("uv", data);
+        urlAdapter.bindTo(uv);
+        uv.on("configure", function (e) {
+          e.cb(fetch("uv-iiif-config.json").then(function (r) { return r.json(); }));
+        });
+        uv.on("error", function (err) {
+          document.getElementById("err").textContent = "UV error: " + err;
+        });
+      } catch (ex) {
+        document.getElementById("err").textContent =
+          "Init error: " + (ex && ex.message ? ex.message : ex);
+      }
+    })();
+  </script>
+</body>
+</html>

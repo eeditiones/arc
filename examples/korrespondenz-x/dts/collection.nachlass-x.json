@@ -1,0 +1,84 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "@id": "https://archiv-a.example/fonds/nachlass-x",
+  "@type": "Collection",
+  "dtsVersion": "1.0",
+  "collection": "/api/dts/collection?id=https://archiv-a.example/fonds/nachlass-x{&page,nav}",
+  "totalParents": 1,
+  "totalChildren": 2,
+  "title": "Nachlass X",
+  "member": [
+    {
+      "@id": "https://archiv-a.example/item/1897-03-04",
+      "@type": "Resource",
+      "title": "Brief X an Y, 4. März 1897",
+      "totalParents": 1,
+      "totalChildren": 3,
+      "collection": "/api/dts/collection?id=https://archiv-a.example/item/1897-03-04{&page,nav}",
+      "document": "/api/dts/document?resource=https://archiv-a.example/item/1897-03-04{&ref,start,end,tree,mediaType}",
+      "navigation": "/api/dts/navigation?resource=https://archiv-a.example/item/1897-03-04{&ref,down,start,end,tree,page}",
+      "mediaTypes": [
+        "text/plain"
+      ],
+      "dublinCore": {
+        "title": [
+          {
+            "lang": "de",
+            "value": "Brief X an Y, 4. März 1897"
+          }
+        ]
+      },
+      "citationTrees": [
+        {
+          "@type": "CitationTree",
+          "citeStructure": [
+            {
+              "@type": "CiteStructure",
+              "citeType": "paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://archiv-a.example/item/1897-04-02",
+      "@type": "Resource",
+      "title": "Brief X an Y, 2. April 1897",
+      "totalParents": 1,
+      "totalChildren": 3,
+      "collection": "/api/dts/collection?id=https://archiv-a.example/item/1897-04-02{&page,nav}",
+      "document": "/api/dts/document?resource=https://archiv-a.example/item/1897-04-02{&ref,start,end,tree,mediaType}",
+      "navigation": "/api/dts/navigation?resource=https://archiv-a.example/item/1897-04-02{&ref,down,start,end,tree,page}",
+      "mediaTypes": [
+        "text/plain"
+      ],
+      "dublinCore": {
+        "title": [
+          {
+            "lang": "de",
+            "value": "Brief X an Y, 2. April 1897"
+          }
+        ]
+      },
+      "citationTrees": [
+        {
+          "@type": "CitationTree",
+          "citeStructure": [
+            {
+              "@type": "CiteStructure",
+              "citeType": "paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dublinCore": {
+    "title": [
+      {
+        "lang": "de",
+        "value": "Nachlass X"
+      }
+    ]
+  }
+}

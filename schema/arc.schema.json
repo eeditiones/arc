@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arc.example/schema/v0.1/arc.schema.json",
+  "title": "ARC — Archival Research Corpus (Entwurf 0.1)",
+  "$ref": "#/$defs/Corpus",
+
+  "$defs": {
+    "LangMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+
+    "Ref": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "format": "iri-reference" },
+        "type": { "type": "string" },
+        "label": { "$ref": "#/$defs/LangMap" },
+        "mediaType": { "type": "string" },
+        "format": { "type": "string" },
+        "profile": { "type": "string" }
+      }
+    },
+
+    "Corpus": {
+      "type": "object",
+      "required": ["id", "type", "items"],
+      "properties": {
+        "@context": {},
+        "id": { "type": "string", "format": "iri-reference" },
+        "type": { "const": "Corpus" },
+        "label": { "$ref": "#/$defs/LangMap" },
+        "summary": { "$ref": "#/$defs/LangMap" },
+        "arc:conformsTo": { "type": "string" },
+        "creator": {},
+        "rights": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/Provenance" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/Record" } },
+        "relations": { "type": "array", "items": { "$ref": "#/$defs/Relation" } },
+        "annotations": { "type": "array", "items": { "$ref": "#/$defs/Annotation" } }
+      }
+    },
+
+    "Provenance": {
+      "type": "object",
+      "properties": {
+        "prov:wasAttributedTo": {},
+        "prov:generatedAtTime": { "type": "string" },
+        "prov:hadPrimarySource": { "type": "array", "items": { "type": "string" } },
+        "prov:wasDerivedFrom": { "type": "string" }
+      }
+    },
+
+    "Record": {
+      "type": "object",
+      "required": ["id", "type", "arc:level", "label"],
+      "properties": {
+        "id": { "type": "string", "format": "iri-reference" },
+        "type": { "const": "Record" },
+        "arc:level": {
+          "type": "string",
+          "enum": ["fonds", "subfonds", "series", "subseries", "file", "item", "recordset"]
+        },
+        "label": { "$ref": "#/$defs/LangMap" },
+        "arc:date": {},
+        "summary": { "$ref": "#/$defs/LangMap" },
+        "partOf": { "type": "array", "items": { "type": "object" } },
+        "arc:sourceReference": { "type": "string" },
+        "arc:holder": {},
+        "arc:agents": { "type": "array" },
+        "seeAlso": { "type": "array", "items": { "$ref": "#/$defs/Ref" } },
+        "homepage": { "type": "array", "items": { "$ref": "#/$defs/Ref" } },
+        "arc:instantiations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Instantiation" }
+        }
+      }
+    },
+
+    "Instantiation": {
+      "type": "object",
+      "required": ["arc:instantiationType", "arc:original"],
+      "properties": {
+        "type": { "const": "Instantiation" },
+        "arc:instantiationType": {
+          "type": "string",
+          "enum": ["text", "image", "pdf", "moving-image", "audio", "dataset", "born-digital", "physical"]
+        },
+        "arc:original": { "$ref": "#/$defs/Ref" },
+        "arc:content": { "$ref": "#/$defs/Ref" },
+        "arc:iiif": { "type": "string", "format": "iri-reference" },
+        "arc:carrier": { "type": "object" }
+      }
+    },
+
+    "Relation": {
+      "type": "object",
+      "required": ["arc:from", "arc:relationType", "arc:to"],
+      "properties": {
+        "type": { "const": "Relation" },
+        "arc:from": { "type": "string", "format": "iri-reference" },
+        "arc:to": { "type": "string", "format": "iri-reference" },
+        "arc:relationType": { "type": "string" }
+      }
+    },
+
+    "Annotation": {
+      "type": "object",
+      "required": ["type", "target"],
+      "properties": {
+        "type": { "const": "Annotation" },
+        "motivation": { "type": "string" },
+        "body": {},
+        "target": {}
+      }
+    }
+  }
+}

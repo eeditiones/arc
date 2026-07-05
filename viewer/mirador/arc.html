@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARC × Mirador — IIIF shows 4, ARC knows 6</title>
+  <script src="mirador.min.js"></script>
+  <style>
+    :root{ --paper:#f4f2ec; --ink:#23262e; --muted:#7c7768; --line:#d8d4c8;
+           --bond:#9c2b1c; --tech:#3a6a61; --tech-soft:#e4ede9; --sunken:#e8e5db; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+    .split{display:flex;height:100vh}
+    #mirador{flex:1 1 auto;position:relative;min-width:0;background:#111}
+    #arc-panel{flex:0 0 400px;max-width:46vw;overflow:auto;border-left:1px solid var(--line);
+      background:var(--paper);padding:18px 20px 40px}
+    h1{font:600 15px/1.3 system-ui;margin:0 0 2px}
+    .sub{font:12px ui-monospace,Menlo,monospace;color:var(--tech);margin-bottom:2px}
+    .disc{font:11px ui-monospace,Menlo,monospace;color:var(--muted);word-break:break-all;
+      background:var(--sunken);padding:5px 7px;border-radius:5px;margin:8px 0 16px}
+    .count{display:flex;gap:8px;margin:12px 0 6px}
+    .chip{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+    .chip .n{font:600 20px system-ui;line-height:1}
+    .chip .l{font:11px system-ui;color:var(--muted);margin-top:2px}
+    .chip.arc{border-color:color-mix(in srgb,var(--bond) 35%,var(--line))}
+    .chip.arc .n{color:var(--bond)}
+    h2{font:600 12px/1 system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+      margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+    .rec{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;background:#fff}
+    .rec.only{border-style:dashed;border-left:3px solid var(--bond);background:transparent}
+    .rec.data{border-left:3px solid var(--tech)}
+    .rec .t{font:600 13px system-ui}
+    .rec .m{font:11px system-ui;color:var(--muted);margin-top:2px}
+    .rec .crumb{font:11px ui-monospace,Menlo,monospace;color:var(--muted);margin-top:3px}
+    .rec .crumb b{color:var(--bond)}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .badge{font:10px/1 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em;
+      padding:3px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+    .badge.iiif{color:var(--tech);border-color:color-mix(in srgb,var(--tech) 35%,var(--line));background:var(--tech-soft)}
+    .badge.only{color:var(--bond);border-color:color-mix(in srgb,var(--bond) 30%,var(--line))}
+    button.open{font:11px system-ui;cursor:pointer;border:1px solid var(--tech);color:var(--tech);
+      background:#fff;border-radius:5px;padding:3px 8px;margin-top:6px}
+    button.open:hover{background:var(--tech-soft)}
+    .warn{font:11px system-ui;color:var(--bond);margin-top:5px}
+    .chain{font:12px system-ui;line-height:1.7}
+    .chain code{font:11px ui-monospace,Menlo,monospace;color:var(--tech)}
+    .foot{font:11px system-ui;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <div class="split">
+    <div id="mirador"></div>
+    <aside id="arc-panel">
+      <h1>ARC context</h1>
+      <div class="sub">Companion panel to Mirador</div>
+      <div class="disc" id="disc">ARC corpus is being discovered via seeAlso …</div>
+      <div class="count">
+        <div class="chip"><div class="n" id="n-iiif">–</div><div class="l">in the IIIF viewer<br>(Mirador, left)</div></div>
+        <div class="chip arc"><div class="n" id="n-all">–</div><div class="l">records in the<br>ARC corpus</div></div>
+      </div>
+      <div id="records"></div>
+      <h2>Reply chain (cito:repliesTo)</h2>
+      <div class="chain" id="chain"></div>
+      <div class="foot" id="foot"></div>
+    </aside>
+  </div>
+
+  <script>
+    var ORIGIN = location.origin;
+    var COLLECTION = ORIGIN + "/examples/uv-demo/handschriften.json";
+    var FIRST = "https://www.e-codices.unifr.ch/metadata/iiif/bbb-0264/manifest.json";
+
+    // --- Mirador (left): starts with a real manuscript ---
+    var mir;
+    try {
+      mir = Mirador.viewer({
+        id: "mirador",
+        windows: [{ manifestId: FIRST }],
+        window: { allowClose: false, allowMaximize: true, sideBarOpenByDefault: false },
+        workspace: { showZoomControls: true },
+        workspaceControlPanel: { enabled: false }
+      });
+    } catch (e) { console.error("Mirador init:", e); }
+
+    function openInMirador(url) {
+      try {
+        if (Mirador.actions && mir && mir.store) {
+          mir.store.dispatch(Mirador.actions.addWindow({ manifestId: url }));
+        }
+      } catch (e) { console.warn("addWindow not available:", e); }
+    }
+
+    // --- small ARC helpers (compact JSON with arc: prefix) ---
+    function g(o,k){ return o && (o[k] !== undefined ? o[k] : o["arc:"+k]); }
+    function lang(v){
+      if(v==null||typeof v==="string") return v;
+      if(Array.isArray(v)) return v[0];
+      if(typeof v==="object"){ for(var k of ["de","en","none"]) if(v[k]) return Array.isArray(v[k])?v[k][0]:v[k];
+        for(var kk in v) return Array.isArray(v[kk])?v[kk][0]:v[kk]; }
+      return null;
+    }
+    function esc(s){ return String(s).replace(/[&<>]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[m];}); }
+
+    function kindOf(rec){
+      var inst = g(rec,"instantiations") || [];
+      for(var i of inst){ if(g(i,"instantiationType")==="image" && g(i,"iiif")) return {kind:"iiif", manifest:g(i,"iiif")}; }
+      for(var i of inst){ if(g(i,"instantiationType")==="dataset") return {kind:"data"}; }
+      if(inst.length===0) return {kind:"only"};
+      return {kind:"other"};
+    }
+
+    function render(corpus){
+      var items = corpus.items || [];
+      var iiifCount = items.filter(function(r){ return kindOf(r).kind==="iiif"; }).length;
+      document.getElementById("n-iiif").textContent = iiifCount;
+      document.getElementById("n-all").textContent = items.length;
+
+      var byId = {};
+      var html = "";
+      items.forEach(function(rec){
+        byId[rec.id] = lang(rec.label);
+        var k = kindOf(rec);
+        var crumb = (rec.partOf||[]).map(function(p,i){ var l=esc(lang(p.label)); return i? l : "<b>"+l+"</b>"; }).join(" › ");
+        var cls = k.kind==="only" ? " only" : (k.kind==="data" ? " data" : "");
+        var badge = k.kind==="iiif" ? '<span class="badge iiif">image · IIIF</span>'
+                  : k.kind==="data" ? '<span class="badge">dataset</span>'
+                  : '<span class="badge only">description only</span>';
+        var btn = k.kind==="iiif" ? '<button class="open" data-m="'+esc(k.manifest)+'">open in viewer →</button>' : "";
+        var warn = k.kind!=="iiif" ? '<div class="warn">↯ does NOT appear in the IIIF viewer on the left</div>' : "";
+        html += '<div class="rec'+cls+'">'
+              +   '<div class="row"><span class="t">'+esc(lang(rec.label))+'</span>'+badge+'</div>'
+              +   (crumb ? '<div class="crumb">'+crumb+'</div>' : '')
+              +   '<div class="m">'+esc(g(rec,"sourceReference")||"")+' · '+esc(lang(g(rec,"holder"))||"")+'</div>'
+              +   btn + warn
+              + '</div>';
+      });
+      document.getElementById("records").innerHTML = html;
+
+      document.querySelectorAll("button.open").forEach(function(b){
+        b.addEventListener("click", function(){ openInMirador(b.getAttribute("data-m")); });
+      });
+
+      var rels = corpus.relations || [];
+      document.getElementById("chain").innerHTML = rels.map(function(r){
+        var f = byId[g(r,"from")] || g(r,"from"); var t = byId[g(r,"to")] || g(r,"to");
+        return '„'+esc(f)+'"<br>&nbsp;&nbsp;<code>'+esc(g(r,"relationType"))+'</code> → „'+esc(t)+'"';
+      }).join("<br><br>");
+
+      document.getElementById("foot").innerHTML =
+        "On the left, Mirador shows only the " + iiifCount + " digitised letters (IIIF manifests). "
+      + "The " + (items.length-iiifCount) + " records marked in red — the letter that has not been digitised and the "
+      + "dataset — are not held by IIIF; they come from the ARC corpus. This is exactly the layer that a "
+      + "Mirador plugin would surface as a companion window.";
+    }
+
+    (async function(){
+      try {
+        var coll = await (await fetch(COLLECTION)).json();
+        var see = (coll.seeAlso||[]).find(function(s){ return /arc/.test(s.profile||""); }) || (coll.seeAlso||[])[0];
+        var arcUrl = see && see.id;
+        document.getElementById("disc").innerHTML =
+          "ARC corpus discovered via <b>seeAlso</b> (profile arc/v0.1):<br>" + esc(arcUrl||"—");
+        if(!arcUrl) return;
+        var corpus = await (await fetch(arcUrl)).json();
+        render(corpus);
+      } catch(e){
+        document.getElementById("disc").textContent = "Error while loading: " + (e && e.message || e);
+      }
+    })();
+  </script>
+</body>
+</html>

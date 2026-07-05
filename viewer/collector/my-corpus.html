@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My ARC corpus</title>
+  <style>
+    :root { --paper:#f4f2ec; --ink:#23262e; --muted:#7c7768; --line:#d3cfc2; --bond:#9c2b1c; --tech:#3a6a61; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--paper);
+           max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; line-height: 1.6; }
+    h1 { font-family: Georgia, serif; margin: 0 0 .2rem; }
+    .sub { color: var(--muted); margin-bottom: 1.4rem; }
+    .bar { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0 1.6rem; }
+    button { font: 14px system-ui; cursor: pointer; border: 1px solid var(--line); background: #fff;
+             border-radius: 8px; padding: .5rem .9rem; }
+    button.primary { border-color: var(--bond); color: var(--bond); font-weight: 600; }
+    button:hover { background: #efeee8; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font: 12px ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .ref, .man { font: 12px ui-monospace, Menlo, monospace; color: var(--tech); word-break: break-all; }
+    .fonds { color: var(--bond); }
+    a { color: var(--bond); }
+    .empty { background: #e7e4da; border-radius: 10px; padding: 1.4rem 1.6rem; color: var(--muted); }
+    .empty b { color: var(--ink); }
+    pre { background: #23262e; color: #e7e3d8; padding: 1rem; border-radius: 8px; overflow-x: auto;
+          font: 12px ui-monospace, Menlo, monospace; max-height: 320px; }
+  </style>
+</head>
+<body>
+  <h1>My ARC corpus</h1>
+  <div class="sub">Assembled across archives with the collector bookmarklet · stored in this browser</div>
+
+  <div class="bar">
+    <button class="primary" id="export">⬇ Export corpus.json</button>
+    <button id="preview">Show JSON</button>
+    <button id="clear">Clear corpus</button>
+    <a href="index.html" style="align-self:center;margin-left:auto">← Collector home</a>
+  </div>
+
+  <div id="out"></div>
+  <pre id="json" style="display:none"></pre>
+
+  <script>
+    var KEY = "arc.corpus";
+    var CONTEXT = [
+      "https://iiif.io/api/presentation/3/context.json",
+      "http://www.w3.org/ns/anno.jsonld",
+      "https://arc.example/context/v0.1.json"
+    ];
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '{"items":[]}'); }
+      catch (e) { return { items: [] }; }
+    }
+    function lang(v) {
+      if (!v) return "";
+      if (typeof v === "string") return v;
+      for (var k of ["en", "de", "none"]) if (v[k]) return Array.isArray(v[k]) ? v[k][0] : v[k];
+      for (var kk in v) return Array.isArray(v[kk]) ? v[kk][0] : v[kk];
+      return "";
+    }
+    function esc(s) { return String(s).replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]; }); }
+
+    function corpusDoc() {
+      var stored = load();
+      var sources = {};
+      stored.items.forEach(function (r) {
+        try { sources[new URL(r.id).origin] = 1; } catch (e) {}
+      });
+      return {
+        "@context": CONTEXT,
+        id: "https://arc.example/corpus/my-corpus",
+        type: "Corpus",
+        label: { none: ["My assembled corpus"] },
+        "arc:conformsTo": "https://arc.example/profile/v0.1",
+        provenance: {
+          "prov:generatedAtTime": new Date().toISOString().slice(0, 10),
+          "prov:hadPrimarySource": Object.keys(sources)
+        },
+        items: stored.items
+      };
+    }
+
+    function render() {
+      var stored = load();
+      var out = document.getElementById("out");
+      if (!stored.items.length) {
+        out.innerHTML = '<div class="empty"><b>Your corpus is empty.</b><br>' +
+          'Open an archive object page (e.g. <a href="object-a.html">object A</a> or ' +
+          '<a href="object-b.html">object B</a>) and click your <b>“Add to ARC corpus”</b> bookmarklet. ' +
+          'See <a href="index.html">Collector home</a> to set it up.</div>';
+        return;
+      }
+      var rows = stored.items.map(function (r) {
+        var man = (r["arc:instantiations"] || []).map(function (i) { return i["arc:iiif"]; }).filter(Boolean)[0];
+        var fonds = (r.partOf || []).map(function (p) { return lang(p.label); }).join(" › ");
+        var home = (r.homepage || [])[0];
+        return "<tr>" +
+          "<td>" + esc(lang(r.label)) + (home ? '<br><a class="man" href="' + esc(home.id) + '" target="_blank">' + esc(home.id) + "</a>" : "") + "</td>" +
+          '<td class="fonds">' + esc(fonds) + "</td>" +
+          '<td class="ref">' + esc(r["arc:sourceReference"] || "") + "</td>" +
+          '<td>' + (man ? '<a class="man" href="' + esc(man) + '" target="_blank">manifest</a>' : '<span style="color:#7c7768">—</span>') + "</td>" +
+          "</tr>";
+      }).join("");
+      out.innerHTML = "<p><b>" + stored.items.length + "</b> item(s) from <b>" +
+        corpusDoc().provenance["prov:hadPrimarySource"].length + "</b> source(s).</p>" +
+        "<table><thead><tr><th>Object</th><th>Fonds (bond)</th><th>Reference</th><th>IIIF</th></tr></thead><tbody>" +
+        rows + "</tbody></table>";
+    }
+
+    document.getElementById("export").onclick = function () {
+      var blob = new Blob([JSON.stringify(corpusDoc(), null, 2)], { type: "application/ld+json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "corpus.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+    document.getElementById("preview").onclick = function () {
+      var pre = document.getElementById("json");
+      pre.style.display = pre.style.display === "none" ? "block" : "none";
+      pre.textContent = JSON.stringify(corpusDoc(), null, 2);
+    };
+    document.getElementById("clear").onclick = function () {
+      if (confirm("Clear the whole corpus from this browser?")) { localStorage.removeItem(KEY); render(); }
+    };
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "@context": [
+    "https://iiif.io/api/presentation/3/context.json",
+    "http://www.w3.org/ns/anno.jsonld",
+    "https://arc.example/context/v0.1.json"
+  ],
+  "id": "https://archiv-a.example/oai#corpus",
+  "type": "Corpus",
+  "label": {
+    "none": [
+      "Archiv A — OAI-DC harvest"
+    ]
+  },
+  "arc:conformsTo": "https://arc.example/profile/v0.1",
+  "provenance": {
+    "prov:hadPrimarySource": [
+      "https://archiv-a.example/oai"
+    ]
+  },
+  "items": [
+    {
+      "id": "oai:archiv-a.example:1897-03-04",
+      "type": "Record",
+      "arc:level": "item",
+      "label": {
+        "none": [
+          "Brief X an Y, 4. März 1897"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://archiv-a.example/oai/set/korrespondenz",
+          "arc:level": "recordset",
+          "label": {
+            "none": [
+              "korrespondenz"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "none": [
+          "Eigenhändiger Brief, 1 Blatt."
+        ]
+      },
+      "arc:date": {
+        "dcterms:date": "1897-03-04"
+      },
+      "arc:agents": [
+        {
+          "label": {
+            "none": [
+              "X"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Korr. 5",
+      "homepage": [
+        {
+          "id": "https://archiv-a.example/katalog/1897-03-04",
+          "type": "Text"
+        }
+      ],
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/iiif/1897-03-04/manifest"
+          },
+          "arc:iiif": "https://archiv-a.example/iiif/1897-03-04/manifest"
+        }
+      ]
+    },
+    {
+      "id": "oai:archiv-a.example:foto-1",
+      "type": "Record",
+      "arc:level": "item",
+      "label": {
+        "none": [
+          "Porträt X"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://archiv-a.example/oai/set/fotografien",
+          "arc:level": "recordset",
+          "label": {
+            "none": [
+              "fotografien"
+            ]
+          }
+        }
+      ],
+      "arc:date": {
+        "dcterms:date": "1895"
+      },
+      "arc:agents": [
+        {
+          "label": {
+            "none": [
+              "Atelier Z"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Foto 1",
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/access/foto-1.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oai:archiv-a.example:1897-05-10",
+      "type": "Record",
+      "arc:level": "item",
+      "label": {
+        "none": [
+          "Brief X an Y, 10. Mai 1897"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://archiv-a.example/oai/set/korrespondenz",
+          "arc:level": "recordset",
+          "label": {
+            "none": [
+              "korrespondenz"
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "none": [
+          "Erschlossen, nicht digitalisiert."
+        ]
+      },
+      "arc:date": {
+        "dcterms:date": "1897-05-10"
+      },
+      "arc:sourceReference": "CH-A 1234, Korr. 7",
+      "arc:instantiations": []
+    }
+  ]
+}

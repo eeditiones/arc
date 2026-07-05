@@ -1,0 +1,198 @@
+{
+  "@context": {
+    "rico": "https://www.ica.org/standards/RiC/ontology#",
+    "ric-rst": "https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://ex.org/corpus/korrespondenz-x#recordset",
+      "@type": "rico:RecordSet",
+      "rico:title": "Korrespondenz X–Y (rekonstruiert)",
+      "rico:hasOrHadType": {
+        "@id": "ric-rst:Collection"
+      }
+    },
+    {
+      "@id": "https://archiv-b.example/fonds/bestand-y",
+      "@type": "rico:RecordSet",
+      "rico:title": "Bestand Y",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://ex.org/corpus/korrespondenz-x#recordset"
+      },
+      "rico:hasOrHadType": {
+        "@id": "ric-rst:Fonds"
+      }
+    },
+    {
+      "@id": "https://archiv-a.example/fonds/nachlass-x",
+      "@type": "rico:RecordSet",
+      "rico:title": "Nachlass X",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://ex.org/corpus/korrespondenz-x#recordset"
+      },
+      "rico:hasOrHadType": {
+        "@id": "ric-rst:Fonds"
+      }
+    },
+    {
+      "@id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz",
+      "@type": "rico:RecordSet",
+      "rico:title": "Korrespondenz",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://archiv-a.example/fonds/nachlass-x"
+      },
+      "rico:hasOrHadType": {
+        "@id": "ric-rst:Series"
+      }
+    },
+    {
+      "@id": "https://archiv-b.example/item/1897-02-20",
+      "@type": "rico:Record",
+      "rico:title": "Brief Y an X, 20. Februar 1897",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://archiv-b.example/fonds/bestand-y"
+      },
+      "rico:identifier": "CH-B 42, Bestand Y, Korr. 12",
+      "rico:hasCreationDate": {
+        "@type": "rico:Date",
+        "rico:expressedDate": "1897-02-20"
+      },
+      "rico:hasOrHadHolder": {
+        "@type": "rico:CorporateBody",
+        "rico:name": "Archiv B"
+      },
+      "rico:hasOrHadInstantiation": [
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "https://archiv-b.example/iiif/1897-02-20/manifest",
+          "rdfs:label": "image"
+        },
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "texts/1897-02-20.txt",
+          "rdfs:label": "text"
+        }
+      ]
+    },
+    {
+      "@id": "https://archiv-a.example/item/1897-03-04",
+      "@type": "rico:Record",
+      "rico:title": "Brief X an Y, 4. März 1897",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz"
+      },
+      "rico:identifier": "CH-A 1234, Nachlass X, Korr. 5",
+      "rico:hasCreationDate": {
+        "@type": "rico:Date",
+        "rico:expressedDate": "1897-03-04"
+      },
+      "rico:hasOrHadHolder": {
+        "@type": "rico:CorporateBody",
+        "rico:name": "Archiv A"
+      },
+      "rico:hasOrHadInstantiation": [
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "https://archiv-a.example/iiif/1897-03-04/manifest",
+          "rdfs:label": "image"
+        },
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "texts/1897-03-04.txt",
+          "rdfs:label": "text"
+        }
+      ]
+    },
+    {
+      "@id": "https://archiv-b.example/item/1897-03-18",
+      "@type": "rico:Record",
+      "rico:title": "Brief Y an X, 18. März 1897",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://archiv-b.example/fonds/bestand-y"
+      },
+      "rico:identifier": "CH-B 42, Bestand Y, Korr. 13",
+      "rico:hasCreationDate": {
+        "@type": "rico:Date",
+        "rico:expressedDate": "1897-03-18"
+      },
+      "rico:hasOrHadHolder": {
+        "@type": "rico:CorporateBody",
+        "rico:name": "Archiv B"
+      },
+      "rico:hasOrHadInstantiation": [
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "https://archiv-b.example/iiif/1897-03-18/manifest",
+          "rdfs:label": "image"
+        },
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "texts/1897-03-18.txt",
+          "rdfs:label": "text"
+        }
+      ]
+    },
+    {
+      "@id": "https://archiv-a.example/item/1897-04-02",
+      "@type": "rico:Record",
+      "rico:title": "Brief X an Y, 2. April 1897",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz"
+      },
+      "rico:identifier": "CH-A 1234, Nachlass X, Korr. 6",
+      "rico:hasCreationDate": {
+        "@type": "rico:Date",
+        "rico:expressedDate": "1897-04-02"
+      },
+      "rico:hasOrHadHolder": {
+        "@type": "rico:CorporateBody",
+        "rico:name": "Archiv A"
+      },
+      "rico:hasOrHadInstantiation": [
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "https://archiv-a.example/iiif/1897-04-02/manifest",
+          "rdfs:label": "image"
+        },
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "texts/1897-04-02.txt",
+          "rdfs:label": "text"
+        }
+      ]
+    },
+    {
+      "@id": "https://archiv-a.example/item/1897-05-10",
+      "@type": "rico:Record",
+      "rico:title": "Brief X an Y, 10. Mai 1897 (erschlossen, nicht digitalisiert)",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz"
+      },
+      "rico:identifier": "CH-A 1234, Nachlass X, Korr. 7",
+      "rico:hasCreationDate": {
+        "@type": "rico:Date",
+        "rico:expressedDate": "1897-05-10"
+      },
+      "rico:hasOrHadHolder": {
+        "@type": "rico:CorporateBody",
+        "rico:name": "Archiv A"
+      }
+    },
+    {
+      "@id": "https://ex.org/corpus/korrespondenz-x/regesten",
+      "@type": "rico:Record",
+      "rico:title": "Briefregesten (Datensatz)",
+      "rico:isDirectlyIncludedIn": {
+        "@id": "https://ex.org/corpus/korrespondenz-x#recordset"
+      },
+      "rico:hasOrHadInstantiation": [
+        {
+          "@type": "rico:Instantiation",
+          "rico:identifier": "data/briefregesten.csv",
+          "rdfs:label": "dataset"
+        }
+      ]
+    }
+  ]
+}

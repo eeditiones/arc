@@ -1,0 +1,106 @@
+{
+  "@context": [
+    "https://iiif.io/api/presentation/3/context.json",
+    "http://www.w3.org/ns/anno.jsonld",
+    "https://arc.example/context/v0.1.json"
+  ],
+  "id": "https://ex.org/corpus/uv-demo",
+  "type": "Corpus",
+  "label": { "de": ["Korrespondenz X–Y — UV-Demo mit echten IIIF-Manifesten"] },
+  "summary": { "de": ["Wie das Hauptdemokorpus, aber die Bild-Instantiations zeigen auf echte Schweizer Handschriften-Manifeste (e-codices), damit der Universal Viewer echte Bilder rendert. Die Handschriften sind geliehene Platzhalter; die Labels/Struktur sind unsere."] },
+  "arc:conformsTo": "https://arc.example/profile/v0.1",
+  "creator": { "id": "https://orcid.org/0000-0002-0000-0000", "label": { "none": ["A. Kränzle"] } },
+  "rights": "https://creativecommons.org/licenses/by/4.0/",
+  "provenance": {
+    "prov:wasAttributedTo": { "id": "https://orcid.org/0000-0002-0000-0000" },
+    "prov:generatedAtTime": "2026-07-04",
+    "prov:hadPrimarySource": ["https://www.e-codices.unifr.ch/"]
+  },
+  "items": [
+    {
+      "id": "https://archiv-b.example/item/1897-02-20",
+      "type": "Record", "arc:level": "item",
+      "label": { "de": ["Brief Y an X, 20. Februar 1897"] },
+      "partOf": [ { "id": "https://archiv-b.example/fonds/bestand-y", "arc:level": "fonds", "label": { "de": ["Bestand Y"] } } ],
+      "arc:sourceReference": "CH-B 42, Bestand Y, Korr. 12",
+      "arc:holder": { "id": "https://ror.org/00000000b", "label": { "none": ["Archiv B"] } },
+      "arc:instantiations": [
+        { "type": "Instantiation", "arc:instantiationType": "image",
+          "arc:original": { "id": "https://www.e-codices.unifr.ch/metadata/iiif/bbb-0264/manifest.json", "mediaType": "application/ld+json" },
+          "arc:iiif": "https://www.e-codices.unifr.ch/metadata/iiif/bbb-0264/manifest.json" }
+      ]
+    },
+    {
+      "id": "https://archiv-b.example/item/1897-03-18",
+      "type": "Record", "arc:level": "item",
+      "label": { "de": ["Brief Y an X, 18. März 1897"] },
+      "partOf": [ { "id": "https://archiv-b.example/fonds/bestand-y", "arc:level": "fonds", "label": { "de": ["Bestand Y"] } } ],
+      "arc:sourceReference": "CH-B 42, Bestand Y, Korr. 13",
+      "arc:holder": { "id": "https://ror.org/00000000b", "label": { "none": ["Archiv B"] } },
+      "arc:instantiations": [
+        { "type": "Instantiation", "arc:instantiationType": "image",
+          "arc:original": { "id": "https://www.e-codices.unifr.ch/metadata/iiif/csg-0857/manifest.json", "mediaType": "application/ld+json" },
+          "arc:iiif": "https://www.e-codices.unifr.ch/metadata/iiif/csg-0857/manifest.json" }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/item/1897-03-04",
+      "type": "Record", "arc:level": "item",
+      "label": { "de": ["Brief X an Y, 4. März 1897"] },
+      "partOf": [
+        { "id": "https://archiv-a.example/fonds/nachlass-x", "arc:level": "fonds", "label": { "de": ["Nachlass X"] } },
+        { "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz", "arc:level": "series", "label": { "de": ["Korrespondenz"] } }
+      ],
+      "arc:sourceReference": "CH-A 1234, Nachlass X, Korr. 5",
+      "arc:holder": { "id": "https://ror.org/00000000a", "label": { "none": ["Archiv A"] } },
+      "arc:instantiations": [
+        { "type": "Instantiation", "arc:instantiationType": "image",
+          "arc:original": { "id": "https://www.e-codices.unifr.ch/metadata/iiif/zbz-c0043/manifest.json", "mediaType": "application/ld+json" },
+          "arc:iiif": "https://www.e-codices.unifr.ch/metadata/iiif/zbz-c0043/manifest.json" }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/item/1897-04-02",
+      "type": "Record", "arc:level": "item",
+      "label": { "de": ["Brief X an Y, 2. April 1897"] },
+      "partOf": [
+        { "id": "https://archiv-a.example/fonds/nachlass-x", "arc:level": "fonds", "label": { "de": ["Nachlass X"] } },
+        { "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz", "arc:level": "series", "label": { "de": ["Korrespondenz"] } }
+      ],
+      "arc:sourceReference": "CH-A 1234, Nachlass X, Korr. 6",
+      "arc:holder": { "id": "https://ror.org/00000000a", "label": { "none": ["Archiv A"] } },
+      "arc:instantiations": [
+        { "type": "Instantiation", "arc:instantiationType": "image",
+          "arc:original": { "id": "https://www.e-codices.unifr.ch/metadata/iiif/csg-0390/manifest.json", "mediaType": "application/ld+json" },
+          "arc:iiif": "https://www.e-codices.unifr.ch/metadata/iiif/csg-0390/manifest.json" }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/item/1897-05-10",
+      "type": "Record", "arc:level": "item",
+      "label": { "de": ["Brief X an Y, 10. Mai 1897 (erschlossen, nicht digitalisiert)"] },
+      "partOf": [
+        { "id": "https://archiv-a.example/fonds/nachlass-x", "arc:level": "fonds", "label": { "de": ["Nachlass X"] } },
+        { "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz", "arc:level": "series", "label": { "de": ["Korrespondenz"] } }
+      ],
+      "arc:sourceReference": "CH-A 1234, Nachlass X, Korr. 7",
+      "arc:holder": { "id": "https://ror.org/00000000a", "label": { "none": ["Archiv A"] } },
+      "arc:instantiations": []
+    },
+    {
+      "id": "https://ex.org/corpus/uv-demo/regesten",
+      "type": "Record", "arc:level": "item",
+      "label": { "de": ["Briefregesten (Datensatz)"] },
+      "arc:instantiations": [
+        { "type": "Instantiation", "arc:instantiationType": "dataset",
+          "arc:original": { "id": "data/briefregesten.csv", "mediaType": "text/csv" },
+          "arc:content": { "id": "data/briefregesten.csv", "mediaType": "text/csv" } }
+      ]
+    }
+  ],
+  "relations": [
+    { "type": "Relation", "arc:from": "https://archiv-a.example/item/1897-03-04", "arc:relationType": "cito:repliesTo", "arc:to": "https://archiv-b.example/item/1897-02-20" },
+    { "type": "Relation", "arc:from": "https://archiv-b.example/item/1897-03-18", "arc:relationType": "cito:repliesTo", "arc:to": "https://archiv-a.example/item/1897-03-04" },
+    { "type": "Relation", "arc:from": "https://archiv-a.example/item/1897-04-02", "arc:relationType": "cito:repliesTo", "arc:to": "https://archiv-b.example/item/1897-03-18" }
+  ]
+}

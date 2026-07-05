@@ -1,0 +1,336 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://ex.org/corpus/korrespondenz-x/iiif/collection",
+  "type": "Collection",
+  "label": {
+    "de": [
+      "Korrespondenz X–Y (rekonstruiert)"
+    ]
+  },
+  "summary": {
+    "de": [
+      "Aus zwei Archiven zusammengeführte Briefreihe, 1897. Demokorpus für ARC."
+    ]
+  },
+  "rights": "https://creativecommons.org/licenses/by/4.0/",
+  "requiredStatement": {
+    "label": {
+      "en": [
+        "Compilation"
+      ]
+    },
+    "value": {
+      "en": [
+        "Compiled by https://orcid.org/0000-0002-0000-0000 on 2026-07-03"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "https://ex.org/corpus/korrespondenz-x/iiif/bestand-y",
+      "type": "Collection",
+      "label": {
+        "de": [
+          "Bestand Y"
+        ]
+      },
+      "items": [
+        {
+          "id": "https://archiv-b.example/iiif/1897-02-20/manifest",
+          "type": "Manifest",
+          "label": {
+            "de": [
+              "Brief Y an X, 20. Februar 1897"
+            ]
+          },
+          "metadata": [
+            {
+              "label": {
+                "en": [
+                  "Level"
+                ]
+              },
+              "value": {
+                "none": [
+                  "item"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Date"
+                ]
+              },
+              "value": {
+                "none": [
+                  "1897-02-20"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Reference code"
+                ]
+              },
+              "value": {
+                "none": [
+                  "CH-B 42, Bestand Y, Korr. 12"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Fonds"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Bestand Y"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Archive"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Archiv B"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://archiv-b.example/iiif/1897-03-18/manifest",
+          "type": "Manifest",
+          "label": {
+            "de": [
+              "Brief Y an X, 18. März 1897"
+            ]
+          },
+          "metadata": [
+            {
+              "label": {
+                "en": [
+                  "Level"
+                ]
+              },
+              "value": {
+                "none": [
+                  "item"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Date"
+                ]
+              },
+              "value": {
+                "none": [
+                  "1897-03-18"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Reference code"
+                ]
+              },
+              "value": {
+                "none": [
+                  "CH-B 42, Bestand Y, Korr. 13"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Fonds"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Bestand Y"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Archive"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Archiv B"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://ex.org/corpus/korrespondenz-x/iiif/nachlass-x",
+      "type": "Collection",
+      "label": {
+        "de": [
+          "Nachlass X"
+        ]
+      },
+      "items": [
+        {
+          "id": "https://archiv-a.example/iiif/1897-03-04/manifest",
+          "type": "Manifest",
+          "label": {
+            "de": [
+              "Brief X an Y, 4. März 1897"
+            ]
+          },
+          "metadata": [
+            {
+              "label": {
+                "en": [
+                  "Level"
+                ]
+              },
+              "value": {
+                "none": [
+                  "item"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Date"
+                ]
+              },
+              "value": {
+                "none": [
+                  "1897-03-04"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Reference code"
+                ]
+              },
+              "value": {
+                "none": [
+                  "CH-A 1234, Nachlass X, Korr. 5"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Fonds"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Nachlass X › Korrespondenz"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Archive"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Archiv A"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://archiv-a.example/iiif/1897-04-02/manifest",
+          "type": "Manifest",
+          "label": {
+            "de": [
+              "Brief X an Y, 2. April 1897"
+            ]
+          },
+          "metadata": [
+            {
+              "label": {
+                "en": [
+                  "Level"
+                ]
+              },
+              "value": {
+                "none": [
+                  "item"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Date"
+                ]
+              },
+              "value": {
+                "none": [
+                  "1897-04-02"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Reference code"
+                ]
+              },
+              "value": {
+                "none": [
+                  "CH-A 1234, Nachlass X, Korr. 6"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Fonds"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Nachlass X › Korrespondenz"
+                ]
+              }
+            },
+            {
+              "label": {
+                "en": [
+                  "Archive"
+                ]
+              },
+              "value": {
+                "none": [
+                  "Archiv A"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

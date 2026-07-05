@@ -1,0 +1,437 @@
+<title>ARC — Demo Corpus Korrespondenz X–Y</title>
+<style>
+  :root {
+    --paper:    #ebe9e1;
+    --surface:  #f4f2ec;
+    --sunken:   #e2dfd4;
+    --ink:      #23262e;
+    --muted:    #7c7768;
+    --line:     #d3cfc2;
+    --bond:     #9c2b1c;   /* the red thread — archival bond */
+    --bond-soft:#c66b5c;
+    --tech:     #3a6a61;   /* verdigris — the technical side */
+    --tech-soft:#e0e9e5;
+    --highlight:#f3e2a9;
+    --highlight-ink:#5a4a12;
+    --shadow: 0 1px 2px rgba(30,28,22,.06), 0 6px 18px rgba(30,28,22,.06);
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono: ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:#191b21; --surface:#22252d; --sunken:#171920; --ink:#e7e3d8;
+      --muted:#948e7f; --line:#343843; --bond:#d55b45; --bond-soft:#e08b7b;
+      --tech:#7bb3a6; --tech-soft:#25332f; --highlight:#4a4020; --highlight-ink:#f0e2ac;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper:#ebe9e1; --surface:#f4f2ec; --sunken:#e2dfd4; --ink:#23262e; --muted:#7c7768;
+    --line:#d3cfc2; --bond:#9c2b1c; --bond-soft:#c66b5c; --tech:#3a6a61; --tech-soft:#e0e9e5;
+    --highlight:#f3e2a9; --highlight-ink:#5a4a12;
+    --shadow: 0 1px 2px rgba(30,28,22,.06), 0 6px 18px rgba(30,28,22,.06);
+  }
+  :root[data-theme="dark"] {
+    --paper:#191b21; --surface:#22252d; --sunken:#171920; --ink:#e7e3d8; --muted:#948e7f;
+    --line:#343843; --bond:#d55b45; --bond-soft:#e08b7b; --tech:#7bb3a6; --tech-soft:#25332f;
+    --highlight:#4a4020; --highlight-ink:#f0e2ac;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: clamp(1.5rem,4vw,3.5rem) clamp(1rem,4vw,2rem) 4rem; }
+
+  .eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--bond); }
+  h1 { font-family: var(--serif); font-weight: 600; line-height: 1.05;
+    font-size: clamp(2.1rem,6vw,3.4rem); text-wrap: balance; margin: .3rem 0 .1rem;
+    letter-spacing: -.01em; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem,3.5vw,1.9rem);
+    text-wrap: balance; margin: 0 0 .2rem; letter-spacing: -.01em; }
+  .lede { font-family: var(--serif); font-size: clamp(1.05rem,2.2vw,1.28rem); color: var(--ink);
+    max-width: 60ch; line-height: 1.5; }
+  .section-note { color: var(--muted); max-width: 62ch; margin: .1rem 0 1.4rem; font-size: .96rem; }
+
+  header.masthead { border-bottom: 1px solid var(--line); padding-bottom: 1.6rem; margin-bottom: 2.6rem; }
+  .provline { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1rem;
+    font-size: .84rem; color: var(--muted); }
+  .provline b { color: var(--ink); font-weight: 600; }
+  .provline .k { font-family: var(--mono); font-size: .74rem; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--tech); }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 0; margin-top: 1.5rem;
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .fact { flex: 1 1 120px; padding: .85rem 1.1rem; border-right: 1px solid var(--line); }
+  .fact:last-child { border-right: 0; }
+  .fact .n { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1;
+    font-variant-numeric: tabular-nums; }
+  .fact .l { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+
+  section { margin-top: 3.2rem; scroll-margin-top: 1rem; }
+  .sec-head { margin-bottom: 1.3rem; }
+  .sec-head .eyebrow { color: var(--tech); }
+
+  /* ---- Reconstruction: the red thread ---- */
+  .thread { position: relative; margin: 1.5rem 0 0; }
+  .thread::before { content:""; position:absolute; left:50%; top:8px; bottom:8px; width:2px;
+    background: linear-gradient(var(--bond-soft),var(--bond),var(--bond-soft)); transform: translateX(-50%); }
+  .legend { display:flex; justify-content:space-between; font-family:var(--mono); font-size:.72rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:.4rem; }
+  .knot { position: relative; display: grid; grid-template-columns: 1fr 24px 1fr;
+    align-items: center; margin: .1rem 0; }
+  .knot .dot { grid-column: 2; width: 13px; height: 13px; border-radius: 50%; justify-self: center;
+    background: var(--paper); border: 2.5px solid var(--bond); z-index: 1; }
+  .lettercard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: .8rem .95rem; box-shadow: var(--shadow); cursor: pointer; transition: border-color .15s, transform .15s; }
+  .lettercard:hover { border-color: var(--bond-soft); transform: translateY(-1px); }
+  .lettercard:focus-visible { outline: 2px solid var(--bond); outline-offset: 2px; }
+  .knot.side-A .lettercard { grid-column: 1; }
+  .knot.side-B .lettercard { grid-column: 3; }
+  .lettercard .date { font-family: var(--mono); font-size: .74rem; color: var(--bond); letter-spacing: .04em; }
+  .lettercard .who { font-family: var(--serif); font-size: 1.06rem; font-weight: 600; margin: .1rem 0 .35rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .badge { font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase;
+    padding: .12rem .45rem; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.img { color: var(--tech); border-color: color-mix(in srgb, var(--tech) 35%, var(--line)); background: var(--tech-soft); }
+  .badge.txt { color: var(--ink); }
+  .badge.hold { color: var(--bond); border-color: color-mix(in srgb, var(--bond) 30%, var(--line)); }
+  .reply-tag { grid-column: 2; justify-self: center; font-family: var(--mono); font-size: .6rem;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .1em; padding: .1rem 0; }
+
+  /* ---- expanded letter text ---- */
+  .fulltext { grid-column: 1 / -1; margin: .1rem 0 .8rem; }
+  .letterbody { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--bond);
+    border-radius: 8px; padding: 1.1rem 1.3rem; box-shadow: var(--shadow); }
+  .letterbody .meta { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; font-size:.8rem; color:var(--muted);
+    border-bottom:1px dashed var(--line); padding-bottom:.6rem; margin-bottom:.8rem; }
+  .letterbody .meta code { font-family:var(--mono); font-size:.75rem; color:var(--tech); }
+  .letterbody .crumb { font-family:var(--mono); font-size:.74rem; color:var(--muted); }
+  .letterbody .crumb b { color: var(--bond); }
+  .prose { font-family: var(--serif); font-size: 1.06rem; line-height: 1.65; max-width: 62ch; white-space: pre-wrap; }
+  mark { background: var(--highlight); color: var(--highlight-ink); padding: 0 .12em; border-radius: 2px; }
+  .annot { margin-top: .9rem; font-size: .82rem; color: var(--muted); display:flex; gap:.5rem; align-items:flex-start; }
+  .annot .pin { color: var(--bond); font-family: var(--mono); white-space: nowrap; }
+
+  /* ---- record roster ---- */
+  .roster { display: grid; gap: .6rem; }
+  .rec { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem 1rem; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: .7rem .95rem; }
+  .rec.desc { background: transparent; border-style: dashed; }
+  .rec.data { border-color: color-mix(in srgb, var(--tech) 30%, var(--line)); }
+  .rec .lvl { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .4rem; }
+  .rec .t { font-family: var(--serif); font-size: 1.02rem; }
+  .rec .sub { font-size: .78rem; color: var(--muted); }
+
+  /* ---- Faces / lens ---- */
+  .lens-tabs { display: inline-flex; gap: 2px; padding: 3px; background: var(--sunken);
+    border-radius: 9px; border: 1px solid var(--line); margin-bottom: 1.3rem; flex-wrap: wrap; }
+  .lens-tabs button { font-family: var(--mono); font-size: .78rem; letter-spacing: .04em;
+    border: 0; background: transparent; color: var(--muted); padding: .45rem .9rem; border-radius: 6px;
+    cursor: pointer; transition: background .15s, color .15s; }
+  .lens-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .lens-tabs button:focus-visible { outline: 2px solid var(--tech); outline-offset: 1px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+    padding: 1.3rem clamp(1rem,3vw,1.6rem); box-shadow: var(--shadow); }
+  .panel h3 { margin: 0 0 .2rem; font-family: var(--serif); font-size: 1.15rem; }
+  .panel .cap { color: var(--muted); font-size: .88rem; margin-bottom: 1rem; }
+  .panel .cap code, .inlinecode { font-family: var(--mono); font-size: .82rem; color: var(--tech);
+    background: var(--tech-soft); padding: .08rem .34rem; border-radius: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  .tablescroll { overflow-x: auto; }
+  th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+  tbody tr:hover { background: var(--sunken); }
+
+  /* tree (iiif) */
+  .tree { font-family: var(--sans); }
+  .tree .node { display: flex; align-items: baseline; gap: .55rem; padding: .3rem 0; }
+  .tree .lvl2 { padding-left: 1.4rem; } .tree .lvl3 { padding-left: 2.8rem; }
+  .tree .kind { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .06em;
+    padding: .08rem .4rem; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .tree .kind.coll { color: var(--bond); border-color: color-mix(in srgb,var(--bond) 30%,var(--line)); }
+  .tree .kind.man { color: var(--tech); border-color: color-mix(in srgb,var(--tech) 30%,var(--line)); background: var(--tech-soft); }
+  .tree .lbl { font-family: var(--serif); }
+  .tree .id { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+  .omit { margin-top: 1rem; padding-top: .9rem; border-top: 1px dashed var(--line); font-size: .82rem; color: var(--muted); }
+  .omit .x { color: var(--bond); font-family: var(--mono); }
+
+  /* dts units */
+  .units { display: grid; gap: .5rem; }
+  .unit { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: baseline;
+    padding: .55rem .7rem; background: var(--sunken); border-radius: 7px; }
+  .unit .ref { font-family: var(--mono); font-size: .78rem; color: var(--tech); }
+  .unit .snip { font-family: var(--serif); }
+  .doc { margin-top: 1rem; }
+  pre { font-family: var(--mono); font-size: .78rem; background: var(--sunken); color: var(--ink);
+    padding: .9rem 1rem; border-radius: 8px; overflow-x: auto; border: 1px solid var(--line); line-height: 1.5; }
+  .lossnote { margin-top: 1rem; font-size: .82rem; color: var(--muted); }
+  .lossnote b { color: var(--ink); }
+
+  footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line);
+    font-size: .84rem; color: var(--muted); }
+  footer .promise { font-family: var(--serif); font-size: 1rem; color: var(--ink); max-width: 60ch; }
+
+  @media (max-width: 620px) {
+    .thread::before, .knot .dot, .reply-tag { display: none; }
+    .knot { grid-template-columns: 1fr; }
+    .knot.side-A .lettercard, .knot.side-B .lettercard { grid-column: 1; }
+    .rec { grid-template-columns: auto 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">ARC · Archival Research Corpus · Demo Corpus</div>
+    <h1>Korrespondenz X–Y</h1>
+    <p class="lede">Four letters, brought together from two archives into a single corpus — the
+      archival context is preserved, and the same corpus is at once a dataset,
+      a IIIF collection and a DTS text.</p>
+    <div class="provline">
+      <span><span class="k">compiled by</span> &nbsp;<b>A. Kränzle</b></span>
+      <span><span class="k">on</span> &nbsp;<b>2026-07-03</b></span>
+      <span><span class="k">sources</span> &nbsp;<b>Archiv A</b> · <b>Archiv B</b></span>
+      <span><span class="k">rights</span> &nbsp;<b>CC BY 4.0</b></span>
+    </div>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section id="rekonstruktion">
+    <div class="sec-head">
+      <div class="eyebrow">The reconstruction</div>
+      <h2>A red thread through two archives</h2>
+      <p class="section-note">The letter series lay divided across two holdings. Through typed
+        relationships (<span class="inlinecode">cito:repliesTo</span>) it becomes readable again
+        as a chain of replies — while each item keeps its provenance. Tap a letter to open it.</p>
+    </div>
+    <div class="legend"><span>◂ Archiv A · Nachlass X · Zürich</span><span>Archiv B · Bestand Y · Bern ▸</span></div>
+    <div class="thread" id="thread"></div>
+  </section>
+
+  <section id="records">
+    <div class="sec-head">
+      <div class="eyebrow">The holdings</div>
+      <h2>Six records, mixed in nature</h2>
+      <p class="section-note">Not everything is a digitised object: one letter is only described,
+        not scanned — in ARC a full-fledged description node. And a dataset belongs
+        here just as much as the letters do.</p>
+    </div>
+    <div class="roster" id="roster"></div>
+  </section>
+
+  <section id="gesichter">
+    <div class="sec-head">
+      <div class="eyebrow">Three faces</div>
+      <h2>The same corpus, usable three ways</h2>
+      <p class="section-note">A single ARC file — computable in a notebook, viewable in a IIIF
+        viewer, navigable as a DTS text. Switch:</p>
+    </div>
+    <div class="lens-tabs" role="tablist" aria-label="Faces">
+      <button role="tab" aria-selected="true"  data-lens="data">as data</button>
+      <button role="tab" aria-selected="false" data-lens="iiif">as IIIF</button>
+      <button role="tab" aria-selected="false" data-lens="dts">as DTS</button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <footer>
+    <p class="promise">IIIF tools see a valid corpus; ARC tools additionally see context
+      and data — backward-compatible, no lock-in.</p>
+    <p style="margin-top:.7rem">Prototype 0.2 · runnable demo corpus · all data here is
+      fictional and local. This page renders exactly the file
+      <span class="inlinecode">examples/korrespondenz-x/corpus.json</span>.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  facts: [
+    {n:"6", l:"Records"}, {n:"2", l:"Archive"}, {n:"4", l:"digitalisierte Briefe"},
+    {n:"1", l:"Beschreibungsknoten"}, {n:"1", l:"Datensatz"}
+  ],
+  letters: [
+    { id:"b-02-20", side:"B", date:"1897-02-20", who:"Y an X", holder:"Archiv B",
+      fonds:"Bestand Y", series:null, ref:"CH-B 42, Bestand Y, Korr. 12", img:true,
+      text:"Hochgeehrter Freund,\n\nich habe Ihr Manuskript mit grösster Aufmerksamkeit gelesen und finde darin manches, das mich lebhaft beschäftigt. Besonders die Ausführungen über die Zeit in Zürich scheinen mir noch nicht abgeschlossen. Ich bitte Sie, mir Ihre Gedanken zum vierten Kapitel bei Gelegenheit ausführlicher darzulegen.\n\nMit den besten Grüssen,\nIhr ergebener Y." },
+    { id:"a-03-04", side:"A", date:"1897-03-04", who:"X an Y", holder:"Archiv A",
+      fonds:"Nachlass X", series:"Korrespondenz", ref:"CH-A 1234, Nachlass X, Korr. 5", img:true,
+      repliesTo:"b-02-20",
+      text:"Verehrter Y,\n\nIhren Brief vom zwanzigsten Februar erhielt ich am vierten des Monats und beeile mich zu antworten. Das Manuskript, von dem Sie schreiben, ist in der Tat noch unfertig; das vierte Kapitel bereitet mir Sorgen. Ich hoffe, es bis zum Sommer in Zürich zu vollenden. Ihre Anmerkungen sind mir teuer.\n\nIn herzlicher Verbundenheit,\nX.",
+      annotation:{ exact:"am vierten des Monats", note:"Empfangsdatum – wichtig für die Datierung der Reihe." } },
+    { id:"b-03-18", side:"B", date:"1897-03-18", who:"Y an X", holder:"Archiv B",
+      fonds:"Bestand Y", series:null, ref:"CH-B 42, Bestand Y, Korr. 13", img:true,
+      repliesTo:"a-03-04",
+      text:"Lieber X,\n\nes freut mich, dass das vierte Kapitel Fortschritte macht. Vergessen Sie nicht der Skizzen, die wir im vergangenen Herbst besprachen; sie gehören meines Erachtens in den Anhang. Nach Zürich komme ich vielleicht im Juni und würde das Manuskript gern von Neuem mit Ihnen durchgehen.\n\nStets der Ihre,\nY." },
+    { id:"a-04-02", side:"A", date:"1897-04-02", who:"X an Y", holder:"Archiv A",
+      fonds:"Nachlass X", series:"Korrespondenz", ref:"CH-A 1234, Nachlass X, Korr. 6", img:true,
+      repliesTo:"b-03-18",
+      text:"Mein guter Freund,\n\nIhr Vorschlag wegen der Skizzen leuchtet mir ein. Ich habe sie dem Anhang beigefügt und das Manuskript neu geordnet. Sollten Sie im Juni nach Zürich kommen, so erwartet Sie ein fertiges viertes Kapitel.\n\nBis dahin verbleibe ich mit vielen Grüssen,\nIhr X." }
+  ],
+  extra: [
+    { kind:"desc", lvl:"item", t:"Brief X an Y, 10. Mai 1897", sub:"erschlossen, nicht digitalisiert · Nachlass X › Korrespondenz · 0 Instantiations" },
+    { kind:"data", lvl:"item", t:"Briefregesten", sub:"Datensatz · 1 Instantiation (text/csv) · 5 Zeilen" }
+  ],
+  regesten: [
+    ["b-1897-02-20","1897-02-20","Y","X","Bern",1],
+    ["a-1897-03-04","1897-03-04","X","Y","Zürich",1],
+    ["b-1897-03-18","1897-03-18","Y","X","Bern",1],
+    ["a-1897-04-02","1897-04-02","X","Y","Zürich",1],
+    ["a-1897-05-10","1897-05-10","X","Y","Zürich",2]
+  ],
+  iiif: {
+    label:"Korrespondenz X–Y (rekonstruiert)",
+    subs:[
+      { label:"Bestand Y", man:[
+        {label:"Brief Y an X, 20. Februar 1897", id:"…/iiif/1897-02-20/manifest"},
+        {label:"Brief Y an X, 18. März 1897",    id:"…/iiif/1897-03-18/manifest"} ]},
+      { label:"Nachlass X", man:[
+        {label:"Brief X an Y, 4. März 1897",  id:"…/iiif/1897-03-04/manifest"},
+        {label:"Brief X an Y, 2. April 1897", id:"…/iiif/1897-04-02/manifest"} ]}
+    ],
+    omitted:["Brief 10. Mai 1897 (kein Manifest)","Briefregesten (Datensatz)"]
+  },
+  dts: {
+    resource:"Brief X an Y, 4. März 1897", citeType:"paragraph",
+    units:[
+      {ref:"1", snip:"Verehrter Y,"},
+      {ref:"2", snip:"Ihren Brief vom zwanzigsten Februar erhielt ich am vierten des Monats…"},
+      {ref:"3", snip:"In herzlicher Verbundenheit, X."}
+    ]
+  }
+};
+
+const el = (t, c, h) => { const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; };
+const esc = s => s.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+/* facts */
+DATA.facts.forEach(f => {
+  const d = el('div','fact'); d.append(el('div','n',f.n), el('div','l',f.l));
+  document.getElementById('facts').append(d);
+});
+
+/* thread */
+const thread = document.getElementById('thread');
+DATA.letters.forEach(L => {
+  if (L.repliesTo) thread.append(el('div','reply-tag','↑ replies to'));
+  const knot = el('div', 'knot side-'+L.side);
+  const card = el('div','lettercard'); card.tabIndex=0; card.setAttribute('role','button');
+  card.setAttribute('aria-expanded','false');
+  card.innerHTML = `<div class="date">${L.date}</div><div class="who">Brief ${esc(L.who)}</div>
+    <div class="badges"><span class="badge hold">${L.holder}</span>
+    ${L.img?'<span class="badge img">image · IIIF</span>':''}<span class="badge txt">text</span></div>`;
+  const dot = el('div','dot');
+  knot.append(card, dot);
+  const expand = el('div','fulltext'); expand.style.display='none';
+  expand.append(renderLetterBody(L));
+  const toggle = () => { const open = expand.style.display!=='none';
+    expand.style.display = open?'none':'block'; card.setAttribute('aria-expanded', String(!open)); };
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+  thread.append(knot, expand);
+});
+
+function renderLetterBody(L){
+  const box = el('div','letterbody');
+  const crumb = [L.fonds, L.series].filter(Boolean).map((x,i)=> i? esc(x) : `<b>${esc(x)}</b>`).join(' › ');
+  box.append(el('div','crumb', `${crumb} › <span style="color:var(--muted)">Brief ${esc(L.who)}</span>`));
+  box.append(el('div','meta',
+    `<span>Level <code>item</code></span><span>Date <code>${L.date}</code></span>
+     <span>Reference code <code>${esc(L.ref)}</code></span><span>Repository <code>${L.holder}</code></span>`));
+  let html = esc(L.text);
+  if (L.annotation){ const q = esc(L.annotation.exact);
+    html = html.replace(q, `<mark>${q}</mark>`); }
+  box.append(el('div','prose', html));
+  if (L.annotation)
+    box.append(el('div','annot',
+      `<span class="pin">✎ Annotation</span><span>„${esc(L.annotation.exact)}“ — ${esc(L.annotation.note)}
+       <br><span style="font-family:var(--mono);font-size:.72rem;color:var(--tech)">W3C TextQuoteSelector · the same vocabulary as a IIIF image region</span></span>`));
+  return box;
+}
+
+/* roster */
+const roster = document.getElementById('roster');
+DATA.letters.forEach(L => {
+  const r = el('div','rec');
+  r.innerHTML = `<span class="lvl">item</span>
+    <div><div class="t">Brief ${esc(L.who)}, ${L.date}</div>
+    <div class="sub">${L.fonds}${L.series? ' › '+L.series:''} · ${L.holder}</div></div>
+    <div class="badges">${L.img?'<span class="badge img">image</span>':''}<span class="badge txt">text</span></div>`;
+  roster.append(r);
+});
+DATA.extra.forEach(e => {
+  const r = el('div','rec '+e.kind);
+  const badge = e.kind==='data' ? '<span class="badge img">dataset</span>'
+                                : '<span class="badge">none · description only</span>';
+  r.innerHTML = `<span class="lvl">${e.lvl}</span>
+    <div><div class="t">${esc(e.t)}</div><div class="sub">${esc(e.sub)}</div></div>
+    <div class="badges">${badge}</div>`;
+  roster.append(r);
+});
+
+/* lenses */
+const panel = document.getElementById('panel');
+const lenses = {
+  data(){
+    const rows = DATA.regesten.map(r =>
+      `<tr><td style="font-family:var(--mono);font-size:.78rem">${r[0]}</td><td>${r[1]}</td>
+       <td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="num">${r[5]}</td></tr>`).join('');
+    return `<h3>As data</h3>
+      <p class="cap"><code>corpus.get("…/regesten").table()</code> → a <code>pandas.DataFrame</code>,
+      right in the notebook. The full texts come this way too (no screenshot).</p>
+      <div class="tablescroll"><table>
+      <thead><tr><th>id</th><th>date</th><th>sender</th><th>recipient</th><th>place</th><th>pages</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+      <p class="lossnote"><b>Aggregation</b> <span class="inlinecode">groupby("ort")</span>:
+      Bern 2 letters / 2 pages · Zürich 3 letters / 4 pages.</p>`;
+  },
+  iiif(){
+    const I = DATA.iiif;
+    let tree = `<div class="node"><span class="kind coll">Collection</span>
+      <span class="lbl">${esc(I.label)}</span></div>`;
+    I.subs.forEach(s => {
+      tree += `<div class="node lvl2"><span class="kind coll">Collection</span><span class="lbl">${esc(s.label)}</span></div>`;
+      s.man.forEach(m => tree += `<div class="node lvl3"><span class="kind man">Manifest</span>
+        <span class="lbl">${esc(m.label)}</span> <span class="id">${esc(m.id)}</span></div>`);
+    });
+    return `<h3>As IIIF</h3>
+      <p class="cap"><code>arc.iiif.to_iiif_collection(corpus)</code> — a valid IIIF Presentation 3.0 collection,
+      hierarchically by holding. Any IIIF viewer (Mirador, UV) opens it.</p>
+      <div class="tree">${tree}</div>
+      <div class="omit"><span class="x">not projectable:</span> ${I.omitted.join(' · ')} —
+      the projector reports this honestly instead of silently omitting it.</div>`;
+  },
+  dts(){
+    const D = DATA.dts;
+    const units = D.units.map(u =>
+      `<div class="unit"><span class="ref">${u.ref}</span><span class="snip">${esc(u.snip)}</span></div>`).join('');
+    return `<h3>As DTS</h3>
+      <p class="cap"><code>arc.dts.to_dts_navigation(brief)</code> — CitableUnits over a
+      paragraph citation tree (<code>citeType: "${D.citeType}"</code>). Text: „${esc(D.resource)}“.</p>
+      <div class="units">${units}</div>
+      <div class="doc"><div class="cap" style="margin:.8rem 0 .4rem"><code>dts_document(brief, ref=1,
+        media_type="application/tei+xml")</code>:</div>
+      <pre>&lt;dts:wrapper xmlns:dts="https://w3id.org/api/dts#"&gt;
+  &lt;ab&gt;Verehrter Y,&lt;/ab&gt;
+&lt;/dts:wrapper&gt;</pre></div>
+      <p class="lossnote">Images → IIIF · Dataset → ARC/Notebook · Relations & provenance stay
+      with ARC. DTS carries the <b>text side</b>.</p>`;
+  }
+};
+function setLens(name){
+  panel.innerHTML = lenses[name]();
+  document.querySelectorAll('.lens-tabs button').forEach(b =>
+    b.setAttribute('aria-selected', String(b.dataset.lens===name)));
+}
+document.querySelectorAll('.lens-tabs button').forEach(b =>
+  b.addEventListener('click', () => setLens(b.dataset.lens)));
+setLens('data');
+</script>

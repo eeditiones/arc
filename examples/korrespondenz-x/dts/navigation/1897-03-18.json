@@ -1,0 +1,82 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "dtsVersion": "1.0",
+  "@type": "Navigation",
+  "@id": "/api/dts/navigation?resource=https://archiv-b.example/item/1897-03-18&down=1",
+  "resource": {
+    "@id": "https://archiv-b.example/item/1897-03-18",
+    "@type": "Resource",
+    "title": "Brief Y an X, 18. März 1897",
+    "totalParents": 1,
+    "totalChildren": 3,
+    "collection": "/api/dts/collection?id=https://archiv-b.example/item/1897-03-18{&page,nav}",
+    "document": "/api/dts/document?resource=https://archiv-b.example/item/1897-03-18{&ref,start,end,tree,mediaType}",
+    "navigation": "/api/dts/navigation?resource=https://archiv-b.example/item/1897-03-18{&ref,down,start,end,tree,page}",
+    "mediaTypes": [
+      "text/plain"
+    ],
+    "dublinCore": {
+      "title": [
+        {
+          "lang": "de",
+          "value": "Brief Y an X, 18. März 1897"
+        }
+      ]
+    },
+    "citationTrees": [
+      {
+        "@type": "CitationTree",
+        "citeStructure": [
+          {
+            "@type": "CiteStructure",
+            "citeType": "paragraph"
+          }
+        ]
+      }
+    ]
+  },
+  "member": [
+    {
+      "identifier": "1",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Lieber X,"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "2",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "es freut mich, dass das vierte Kapitel Fortschritte macht. V"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "3",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Stets der Ihre, Y."
+          }
+        ]
+      }
+    }
+  ]
+}

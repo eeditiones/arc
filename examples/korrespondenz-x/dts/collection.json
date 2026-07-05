@@ -1,0 +1,52 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "@id": "https://ex.org/corpus/korrespondenz-x",
+  "@type": "Collection",
+  "dtsVersion": "1.0",
+  "collection": "/api/dts/collection/{?id,page,nav}",
+  "totalParents": 0,
+  "totalChildren": 2,
+  "title": "Korrespondenz X–Y (rekonstruiert)",
+  "member": [
+    {
+      "@id": "https://archiv-b.example/fonds/bestand-y",
+      "@type": "Collection",
+      "title": "Bestand Y",
+      "collection": "/api/dts/collection?id=https://archiv-b.example/fonds/bestand-y{&page,nav}",
+      "totalParents": 1,
+      "totalChildren": 2,
+      "dublinCore": {
+        "title": [
+          {
+            "lang": "de",
+            "value": "Bestand Y"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://archiv-a.example/fonds/nachlass-x",
+      "@type": "Collection",
+      "title": "Nachlass X",
+      "collection": "/api/dts/collection?id=https://archiv-a.example/fonds/nachlass-x{&page,nav}",
+      "totalParents": 1,
+      "totalChildren": 2,
+      "dublinCore": {
+        "title": [
+          {
+            "lang": "de",
+            "value": "Nachlass X"
+          }
+        ]
+      }
+    }
+  ],
+  "dublinCore": {
+    "title": [
+      {
+        "lang": "de",
+        "value": "Korrespondenz X–Y (rekonstruiert)"
+      }
+    ]
+  }
+}

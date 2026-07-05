@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARC collector — add archive objects to your corpus</title>
+  <style>
+    :root { --paper:#f4f2ec; --ink:#23262e; --muted:#7c7768; --line:#d3cfc2; --bond:#9c2b1c; --tech:#3a6a61; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--paper);
+           max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; line-height: 1.6; }
+    h1 { font-family: Georgia, serif; margin: 0 0 .3rem; }
+    .lede { font-family: Georgia, serif; font-size: 1.15rem; color: var(--ink); max-width: 60ch; }
+    .warn { background: #f6ecd9; border: 1px solid #e4d3a8; border-radius: 8px; padding: .5rem .8rem;
+            font-size: .82rem; color: #5a4a12; margin: .6rem 0 1.6rem; }
+    ol { padding-left: 1.2rem; } li { margin: .5rem 0; }
+    .grab { display: inline-block; background: #fff; border: 2px dashed var(--bond); color: var(--bond);
+            font-weight: 700; border-radius: 10px; padding: .7rem 1.1rem; text-decoration: none; cursor: grab; }
+    .grab:hover { background: #efeee8; }
+    .try { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
+    .try a { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; text-decoration: none; color: var(--ink); background: #fff; }
+    .try a:hover { background: #efeee8; }
+    code { font: 12px ui-monospace, Menlo, monospace; color: var(--tech); background: #e7e4da; padding: .05rem .3rem; border-radius: 4px; }
+    a { color: var(--bond); }
+    .note { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>ARC collector</h1>
+  <p class="lede">Browse any archive, and add objects to <em>one</em> corpus with a single click —
+    the manifest and its archival context travel with it.</p>
+  <div class="warn">⚠️ <b>Proof of concept.</b> A bookmarklet stores the corpus in the current site's
+    <code>localStorage</code>, so this demo works when the object pages and your corpus live on the
+    <b>same origin</b> (here: <code>127.0.0.1:8000</code>). A real browser <b>extension</b> would
+    carry one corpus across every archive you visit.</div>
+
+  <ol>
+    <li><b>Install the bookmarklet:</b> drag this button to your bookmarks bar →
+      <a class="grab" href="javascript:(function(){var s=document.createElement('script');s.src='http://127.0.0.1:8000/viewer/collector/bookmarklet.js?'+Date.now();document.body.appendChild(s);})();">➕ Add to ARC corpus</a>
+    </li>
+    <li><b>Open an archive object page</b> and click the bookmarklet:
+      <div class="try">
+        <a href="object-a.html">Object A · Archiv A (Zürich)</a>
+        <a href="object-b.html">Object B · Archiv B (Bern)</a>
+      </div>
+      A toast confirms it was added. Do it on both — two archives, one corpus.
+    </li>
+    <li><b>See &amp; export:</b> open <a href="my-corpus.html">My corpus</a> → review the assembled
+      records and <b>Export corpus.json</b>. That file drops straight into the ARC client, viewers,
+      and the IIIF/DTS/Linked-Art/RiC-O projectors.</li>
+  </ol>
+
+  <p>What the bookmarklet captures per object: the <b>IIIF manifest</b> (from the page's
+    <code>&lt;link rel="alternate" type="application/ld+json"&gt;</code>), the <b>object URL</b>
+    (→ <code>homepage</code>), and any <b>context</b> it can read — title, reference code, date, and the
+    <b>fonds</b> from a breadcrumb (→ <code>partOf</code>, the archival bond). Missing a manifest link?
+    It falls back to asking for the URL.</p>
+
+  <p class="note">The bookmarklet's readable source: <a href="bookmarklet.js"><code>bookmarklet.js</code></a>.
+    It de-duplicates by object URL and never downloads the objects themselves — it only references them.</p>
+</body>
+</html>

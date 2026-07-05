@@ -1,0 +1,84 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "@id": "https://archiv-b.example/fonds/bestand-y",
+  "@type": "Collection",
+  "dtsVersion": "1.0",
+  "collection": "/api/dts/collection?id=https://archiv-b.example/fonds/bestand-y{&page,nav}",
+  "totalParents": 1,
+  "totalChildren": 2,
+  "title": "Bestand Y",
+  "member": [
+    {
+      "@id": "https://archiv-b.example/item/1897-02-20",
+      "@type": "Resource",
+      "title": "Brief Y an X, 20. Februar 1897",
+      "totalParents": 1,
+      "totalChildren": 3,
+      "collection": "/api/dts/collection?id=https://archiv-b.example/item/1897-02-20{&page,nav}",
+      "document": "/api/dts/document?resource=https://archiv-b.example/item/1897-02-20{&ref,start,end,tree,mediaType}",
+      "navigation": "/api/dts/navigation?resource=https://archiv-b.example/item/1897-02-20{&ref,down,start,end,tree,page}",
+      "mediaTypes": [
+        "text/plain"
+      ],
+      "dublinCore": {
+        "title": [
+          {
+            "lang": "de",
+            "value": "Brief Y an X, 20. Februar 1897"
+          }
+        ]
+      },
+      "citationTrees": [
+        {
+          "@type": "CitationTree",
+          "citeStructure": [
+            {
+              "@type": "CiteStructure",
+              "citeType": "paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://archiv-b.example/item/1897-03-18",
+      "@type": "Resource",
+      "title": "Brief Y an X, 18. März 1897",
+      "totalParents": 1,
+      "totalChildren": 3,
+      "collection": "/api/dts/collection?id=https://archiv-b.example/item/1897-03-18{&page,nav}",
+      "document": "/api/dts/document?resource=https://archiv-b.example/item/1897-03-18{&ref,start,end,tree,mediaType}",
+      "navigation": "/api/dts/navigation?resource=https://archiv-b.example/item/1897-03-18{&ref,down,start,end,tree,page}",
+      "mediaTypes": [
+        "text/plain"
+      ],
+      "dublinCore": {
+        "title": [
+          {
+            "lang": "de",
+            "value": "Brief Y an X, 18. März 1897"
+          }
+        ]
+      },
+      "citationTrees": [
+        {
+          "@type": "CitationTree",
+          "citeStructure": [
+            {
+              "@type": "CiteStructure",
+              "citeType": "paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dublinCore": {
+    "title": [
+      {
+        "lang": "de",
+        "value": "Bestand Y"
+      }
+    ]
+  }
+}

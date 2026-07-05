@@ -1,0 +1,371 @@
+{
+  "@context": [
+    "https://iiif.io/api/presentation/3/context.json",
+    "http://www.w3.org/ns/anno.jsonld",
+    "https://arc.example/context/v0.1.json"
+  ],
+  "id": "https://arc.example/ead/ch-a-1234#corpus",
+  "type": "Corpus",
+  "label": {
+    "none": [
+      "Nachlass X"
+    ]
+  },
+  "arc:conformsTo": "https://arc.example/profile/v0.1",
+  "items": [
+    {
+      "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+      "type": "Record",
+      "arc:level": "fonds",
+      "label": {
+        "none": [
+          "Nachlass X"
+        ]
+      },
+      "partOf": [],
+      "arc:sourceReference": "CH-A 1234",
+      "arc:date": {
+        "dcterms:date": "1850/1899"
+      },
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "summary": {
+        "none": [
+          "Nachlass des Schriftstellers X."
+        ]
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": []
+    },
+    {
+      "id": "https://arc.example/ead/ch-a-1234/korr",
+      "type": "Record",
+      "arc:level": "series",
+      "label": {
+        "none": [
+          "Korrespondenz"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+          "arc:level": "fonds",
+          "label": {
+            "none": [
+              "Nachlass X"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "Korr",
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "summary": {
+        "none": [
+          "Ein- und ausgehende Korrespondenz des X, 1897."
+        ]
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": []
+    },
+    {
+      "id": "https://arc.example/ead/ch-a-1234/ch-a-1234-korr.-5",
+      "type": "Record",
+      "arc:level": "file",
+      "label": {
+        "none": [
+          "Brief X an Y, 4. März 1897"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+          "arc:level": "fonds",
+          "label": {
+            "none": [
+              "Nachlass X"
+            ]
+          }
+        },
+        {
+          "id": "https://arc.example/ead/ch-a-1234/korr",
+          "arc:level": "series",
+          "label": {
+            "none": [
+              "Korrespondenz"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Korr. 5",
+      "arc:date": {
+        "dcterms:date": "1897-03-04"
+      },
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/iiif/1897-03-04/manifest",
+            "mediaType": "application/ld+json"
+          },
+          "arc:iiif": "https://archiv-a.example/iiif/1897-03-04/manifest"
+        },
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "born-digital",
+          "arc:original": {
+            "id": "https://archiv-a.example/files/1897-03-04-transkription.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "https://arc.example/ead/ch-a-1234/ch-a-1234-korr.-6",
+      "type": "Record",
+      "arc:level": "file",
+      "label": {
+        "none": [
+          "Brief X an Y, 2. April 1897"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+          "arc:level": "fonds",
+          "label": {
+            "none": [
+              "Nachlass X"
+            ]
+          }
+        },
+        {
+          "id": "https://arc.example/ead/ch-a-1234/korr",
+          "arc:level": "series",
+          "label": {
+            "none": [
+              "Korrespondenz"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Korr. 6",
+      "arc:date": {
+        "dcterms:date": "1897-04-02"
+      },
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/iiif/1897-04-02/manifest",
+            "mediaType": "application/ld+json"
+          },
+          "arc:iiif": "https://archiv-a.example/iiif/1897-04-02/manifest"
+        }
+      ]
+    },
+    {
+      "id": "https://arc.example/ead/ch-a-1234/ch-a-1234-korr.-7",
+      "type": "Record",
+      "arc:level": "file",
+      "label": {
+        "none": [
+          "Brief X an Y, 10. Mai 1897"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+          "arc:level": "fonds",
+          "label": {
+            "none": [
+              "Nachlass X"
+            ]
+          }
+        },
+        {
+          "id": "https://arc.example/ead/ch-a-1234/korr",
+          "arc:level": "series",
+          "label": {
+            "none": [
+              "Korrespondenz"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Korr. 7",
+      "arc:date": {
+        "dcterms:date": "1897-05-10"
+      },
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": []
+    },
+    {
+      "id": "https://arc.example/ead/ch-a-1234/fotos",
+      "type": "Record",
+      "arc:level": "series",
+      "label": {
+        "none": [
+          "Fotografien"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+          "arc:level": "fonds",
+          "label": {
+            "none": [
+              "Nachlass X"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "Fotos",
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": []
+    },
+    {
+      "id": "https://arc.example/ead/ch-a-1234/ch-a-1234-foto-1",
+      "type": "Record",
+      "arc:level": "item",
+      "label": {
+        "none": [
+          "Porträt X"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/ead/ch-a-1234/ch-a-1234",
+          "arc:level": "fonds",
+          "label": {
+            "none": [
+              "Nachlass X"
+            ]
+          }
+        },
+        {
+          "id": "https://arc.example/ead/ch-a-1234/fotos",
+          "arc:level": "series",
+          "label": {
+            "none": [
+              "Fotografien"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Foto 1",
+      "arc:holder": {
+        "label": {
+          "none": [
+            "Archiv A"
+          ]
+        }
+      },
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/ead/nachlass-x.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "ead"
+        }
+      ],
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/iiif/foto-1/manifest",
+            "mediaType": "application/ld+json"
+          },
+          "arc:iiif": "https://archiv-a.example/iiif/foto-1/manifest"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "prov:wasDerivedFrom": "https://archiv-a.example/ead/nachlass-x.xml"
+  }
+}

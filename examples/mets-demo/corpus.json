@@ -1,0 +1,131 @@
+{
+  "@context": [
+    "https://iiif.io/api/presentation/3/context.json",
+    "http://www.w3.org/ns/anno.jsonld",
+    "https://arc.example/context/v0.1.json"
+  ],
+  "id": "https://arc.example/mets/dmd1#corpus",
+  "type": "Corpus",
+  "label": {
+    "none": [
+      "Fotoalbum X"
+    ]
+  },
+  "arc:conformsTo": "https://arc.example/profile/v0.1",
+  "items": [
+    {
+      "id": "https://arc.example/mets/dmd1/dmd1",
+      "type": "Record",
+      "arc:level": "item",
+      "label": {
+        "none": [
+          "Fotoalbum X"
+        ]
+      },
+      "partOf": [],
+      "arc:sourceReference": "CH-A 1234, Album 1",
+      "arc:date": {
+        "dcterms:date": "1895"
+      },
+      "arc:agents": [
+        {
+          "label": {
+            "none": [
+              "X"
+            ]
+          }
+        }
+      ],
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/mets/album-1.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "mets"
+        }
+      ],
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/iiif/album-1/manifest",
+            "mediaType": "application/ld+json"
+          },
+          "arc:iiif": "https://archiv-a.example/iiif/album-1/manifest"
+        },
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/master/album-1/bl2.tif",
+            "mediaType": "image/tiff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "https://arc.example/mets/dmd1/dmd2",
+      "type": "Record",
+      "arc:level": "item",
+      "label": {
+        "none": [
+          "Porträt Y"
+        ]
+      },
+      "partOf": [
+        {
+          "id": "https://arc.example/mets/dmd1/dmd1",
+          "arc:level": "item",
+          "label": {
+            "none": [
+              "Fotoalbum X"
+            ]
+          }
+        }
+      ],
+      "arc:sourceReference": "CH-A 1234, Album 1, Bl. 1",
+      "arc:date": {
+        "dcterms:date": "1895"
+      },
+      "arc:agents": [
+        {
+          "label": {
+            "none": [
+              "Atelier Z"
+            ]
+          }
+        }
+      ],
+      "seeAlso": [
+        {
+          "id": "https://archiv-a.example/mets/album-1.xml",
+          "type": "Dataset",
+          "format": "application/xml",
+          "profile": "mets"
+        }
+      ],
+      "arc:instantiations": [
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/master/album-1/bl1.tif",
+            "mediaType": "image/tiff"
+          }
+        },
+        {
+          "type": "Instantiation",
+          "arc:instantiationType": "image",
+          "arc:original": {
+            "id": "https://archiv-a.example/access/album-1/bl1.jpg",
+            "mediaType": "image/jpeg"
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "prov:wasDerivedFrom": "https://archiv-a.example/mets/album-1.xml"
+  }
+}

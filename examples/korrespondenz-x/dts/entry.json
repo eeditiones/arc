@@ -1,0 +1,9 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "dtsVersion": "1.0",
+  "@id": "/api/dts/",
+  "@type": "EntryPoint",
+  "collection": "/api/dts/collection/{?id,page,nav}",
+  "navigation": "/api/dts/navigation/{?resource,ref,start,end,down,tree,page}",
+  "document": "/api/dts/document/{?resource,ref,start,end,tree,mediaType}"
+}

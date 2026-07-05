@@ -1,0 +1,352 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "@graph": [
+    {
+      "id": "https://ex.org/corpus/korrespondenz-x/set",
+      "type": "Set",
+      "_label": "Korrespondenz X–Y (rekonstruiert)",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Korrespondenz X–Y (rekonstruiert)"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "collections",
+          "id": "http://vocab.getty.edu/aat/300025976"
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-b.example/fonds/bestand-y",
+      "type": "Set",
+      "_label": "Bestand Y",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Bestand Y"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "fonds"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://ex.org/corpus/korrespondenz-x/set",
+          "type": "Set"
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/fonds/nachlass-x",
+      "type": "Set",
+      "_label": "Nachlass X",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Nachlass X"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "fonds"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://ex.org/corpus/korrespondenz-x/set",
+          "type": "Set"
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz",
+      "type": "Set",
+      "_label": "Korrespondenz",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Korrespondenz"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "series"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://archiv-a.example/fonds/nachlass-x",
+          "type": "Set"
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-b.example/item/1897-02-20",
+      "type": "HumanMadeObject",
+      "_label": "Brief Y an X, 20. Februar 1897",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Brief Y an X, 20. Februar 1897"
+        },
+        {
+          "type": "Identifier",
+          "content": "CH-B 42, Bestand Y, Korr. 12"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "item"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://archiv-b.example/fonds/bestand-y",
+          "type": "Set"
+        }
+      ],
+      "current_owner": [
+        {
+          "type": "Group",
+          "_label": "Archiv B"
+        }
+      ],
+      "subject_of": [
+        {
+          "type": "DigitalObject",
+          "_label": "IIIF Manifest",
+          "conforms_to": [
+            {
+              "id": "http://iiif.io/api/presentation/",
+              "type": "InformationObject"
+            }
+          ],
+          "access_point": [
+            {
+              "id": "https://archiv-b.example/iiif/1897-02-20/manifest",
+              "type": "DigitalObject"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/item/1897-03-04",
+      "type": "HumanMadeObject",
+      "_label": "Brief X an Y, 4. März 1897",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Brief X an Y, 4. März 1897"
+        },
+        {
+          "type": "Identifier",
+          "content": "CH-A 1234, Nachlass X, Korr. 5"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "item"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz",
+          "type": "Set"
+        }
+      ],
+      "current_owner": [
+        {
+          "type": "Group",
+          "_label": "Archiv A"
+        }
+      ],
+      "subject_of": [
+        {
+          "type": "DigitalObject",
+          "_label": "IIIF Manifest",
+          "conforms_to": [
+            {
+              "id": "http://iiif.io/api/presentation/",
+              "type": "InformationObject"
+            }
+          ],
+          "access_point": [
+            {
+              "id": "https://archiv-a.example/iiif/1897-03-04/manifest",
+              "type": "DigitalObject"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-b.example/item/1897-03-18",
+      "type": "HumanMadeObject",
+      "_label": "Brief Y an X, 18. März 1897",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Brief Y an X, 18. März 1897"
+        },
+        {
+          "type": "Identifier",
+          "content": "CH-B 42, Bestand Y, Korr. 13"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "item"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://archiv-b.example/fonds/bestand-y",
+          "type": "Set"
+        }
+      ],
+      "current_owner": [
+        {
+          "type": "Group",
+          "_label": "Archiv B"
+        }
+      ],
+      "subject_of": [
+        {
+          "type": "DigitalObject",
+          "_label": "IIIF Manifest",
+          "conforms_to": [
+            {
+              "id": "http://iiif.io/api/presentation/",
+              "type": "InformationObject"
+            }
+          ],
+          "access_point": [
+            {
+              "id": "https://archiv-b.example/iiif/1897-03-18/manifest",
+              "type": "DigitalObject"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/item/1897-04-02",
+      "type": "HumanMadeObject",
+      "_label": "Brief X an Y, 2. April 1897",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Brief X an Y, 2. April 1897"
+        },
+        {
+          "type": "Identifier",
+          "content": "CH-A 1234, Nachlass X, Korr. 6"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "item"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz",
+          "type": "Set"
+        }
+      ],
+      "current_owner": [
+        {
+          "type": "Group",
+          "_label": "Archiv A"
+        }
+      ],
+      "subject_of": [
+        {
+          "type": "DigitalObject",
+          "_label": "IIIF Manifest",
+          "conforms_to": [
+            {
+              "id": "http://iiif.io/api/presentation/",
+              "type": "InformationObject"
+            }
+          ],
+          "access_point": [
+            {
+              "id": "https://archiv-a.example/iiif/1897-04-02/manifest",
+              "type": "DigitalObject"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://archiv-a.example/item/1897-05-10",
+      "type": "HumanMadeObject",
+      "_label": "Brief X an Y, 10. Mai 1897 (erschlossen, nicht digitalisiert)",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Brief X an Y, 10. Mai 1897 (erschlossen, nicht digitalisiert)"
+        },
+        {
+          "type": "Identifier",
+          "content": "CH-A 1234, Nachlass X, Korr. 7"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "item"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://archiv-a.example/fonds/nachlass-x/serie/korrespondenz",
+          "type": "Set"
+        }
+      ],
+      "current_owner": [
+        {
+          "type": "Group",
+          "_label": "Archiv A"
+        }
+      ]
+    },
+    {
+      "id": "https://ex.org/corpus/korrespondenz-x/regesten",
+      "type": "HumanMadeObject",
+      "_label": "Briefregesten (Datensatz)",
+      "identified_by": [
+        {
+          "type": "Name",
+          "content": "Briefregesten (Datensatz)"
+        }
+      ],
+      "classified_as": [
+        {
+          "type": "Type",
+          "_label": "item"
+        }
+      ],
+      "member_of": [
+        {
+          "id": "https://ex.org/corpus/korrespondenz-x/set",
+          "type": "Set"
+        }
+      ]
+    }
+  ]
+}

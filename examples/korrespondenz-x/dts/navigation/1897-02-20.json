@@ -1,0 +1,82 @@
+{
+  "@context": "https://dtsapi.org/context/v1.0.json",
+  "dtsVersion": "1.0",
+  "@type": "Navigation",
+  "@id": "/api/dts/navigation?resource=https://archiv-b.example/item/1897-02-20&down=1",
+  "resource": {
+    "@id": "https://archiv-b.example/item/1897-02-20",
+    "@type": "Resource",
+    "title": "Brief Y an X, 20. Februar 1897",
+    "totalParents": 1,
+    "totalChildren": 3,
+    "collection": "/api/dts/collection?id=https://archiv-b.example/item/1897-02-20{&page,nav}",
+    "document": "/api/dts/document?resource=https://archiv-b.example/item/1897-02-20{&ref,start,end,tree,mediaType}",
+    "navigation": "/api/dts/navigation?resource=https://archiv-b.example/item/1897-02-20{&ref,down,start,end,tree,page}",
+    "mediaTypes": [
+      "text/plain"
+    ],
+    "dublinCore": {
+      "title": [
+        {
+          "lang": "de",
+          "value": "Brief Y an X, 20. Februar 1897"
+        }
+      ]
+    },
+    "citationTrees": [
+      {
+        "@type": "CitationTree",
+        "citeStructure": [
+          {
+            "@type": "CiteStructure",
+            "citeType": "paragraph"
+          }
+        ]
+      }
+    ]
+  },
+  "member": [
+    {
+      "identifier": "1",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Hochgeehrter Freund,"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "2",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "ich habe Ihr Manuskript mit grösster Aufmerksamkeit gelesen "
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "3",
+      "@type": "CitableUnit",
+      "level": 1,
+      "parent": null,
+      "citeType": "paragraph",
+      "dublinCore": {
+        "title": [
+          {
+            "value": "Mit den besten Grüssen, Ihr ergebener Y."
+          }
+        ]
+      }
+    }
+  ]
+}
