@@ -41,6 +41,20 @@ viewer/serve.sh                            # browser demos at http://127.0.0.1:8
 - The collector bookmarklet targets `http://127.0.0.1:8000` for the local demo; a
   production version would be a browser extension.
 
+## Roadmap (post-pilot)
+
+Known next steps, deliberately out of scope for this pilot:
+
+1. **Publish the JSON-LD `@context` at a stable, resolvable URL** under an
+   e-editiones domain (it is a placeholder today, so documents do not yet
+   dereference/expand with a strict JSON-LD processor).
+2. A real **browser extension** for cross-archive corpus assembly (the collector
+   bookmarklet is bound to a single origin).
+3. **Federation** via IIIF Change Discovery, so aggregators can find and harvest
+   corpora.
+4. **Naming & governance** — the working title "ARC" and a possible link to the
+   (dormant) IIIF Archives community group.
+
 ## How to give feedback
 
 Open a GitHub issue per topic, or leave inline comments on a pull request. There is
